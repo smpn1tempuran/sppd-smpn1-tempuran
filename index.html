@@ -150,7 +150,7 @@
             E-SPPD &amp; SPT DIGITAL
           </h1>
           <p class="text-xs sm:text-sm text-blue-200 font-medium">
-            <span id="headerSchoolName">SMP Negeri 1 Tempuran</span> &bull; Oleh REKACIPTA DIGITAL (085328218211)
+            <span id="headerSchoolName">SMP Negeri 1 Tempuran</span>
           </p>
         </div>
       </div>
@@ -229,6 +229,14 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
         </svg>
         <span>Pratinjau &amp; Cetak A4</span>
+      </button>
+
+      <!-- Tab Laporan Perjalanan Dinas -->
+      <button type="button" id="tabBtn-laporan" onclick="switchTab('laporan')" class="tab-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-700 hover:bg-slate-100 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span>Laporan Perjalanan Dinas</span>
       </button>
 
       <!-- Tab Khusus Admin TU -->
@@ -634,6 +642,58 @@
     </section>
 
     <!-- =================================================================== -->
+    <!-- TAB BARU: LAPORAN PERJALANAN DINAS                                  -->
+    <!-- =================================================================== -->
+    <section id="section-laporan" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-200">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Laporan Pelaksanaan Perjalanan Dinas</h2>
+            <p class="text-xs text-slate-600">Pilih dokumen SPPD yang telah disetujui, isi uraian hasil perjalanan dinas, lalu simpan atau cetak sesuai format resmi.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="saveLaporanHasil()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+              Simpan Hasil Laporan
+            </button>
+            <button type="button" onclick="printLaporanPerjalanan()" class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span>Cetak Laporan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="laporanSelector" class="block text-xs font-bold text-slate-800 mb-1.5">Pilih Dokumen SPPD Disetujui</label>
+            <select id="laporanSelector" onchange="selectLaporanDoc(this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold">
+              <option value="">-- Pilih Dokumen Disetujui --</option>
+            </select>
+          </div>
+          <div>
+            <label for="laporanTanggalBuat" class="block text-xs font-bold text-slate-800 mb-1.5">Tanggal Laporan (Opsional, default tgl kembali/surat SPPD)</label>
+            <input type="date" id="laporanTanggalBuat" onchange="updateLaporanPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label for="laporanHasilInput" class="block text-xs font-bold text-slate-800 mb-1.5">Uraian Hasil Melaksanakan Perjalanan Dinas</label>
+          <textarea id="laporanHasilInput" rows="5" oninput="updateLaporanPreview()" placeholder="Tuliskan uraian hasil perjalanan dinas di sini..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></textarea>
+        </div>
+      </div>
+
+      <div id="laporanEmptyState" class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+        <p class="text-slate-700 font-bold text-base">Belum ada dokumen SPPD disetujui yang dipilih.</p>
+        <p class="text-slate-500 text-sm mt-1">Silakan pilih dokumen berstatus <span class="text-emerald-700 font-semibold">Disetujui</span> pada dropdown di atas untuk menampilkan &amp; mencetak Laporan Perjalanan Dinas.</p>
+      </div>
+
+      <div id="laporanPreviewWrapper" class="hidden a4-wrapper">
+        <div id="laporanPrintArea"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
     <!-- TAB 5: MASTER DATA, AKUN & LOGO (KHUSUS ADMIN TU)                   -->
     <!-- =================================================================== -->
     <section id="section-master" class="hidden space-y-6">
@@ -642,7 +702,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-5 border-b border-slate-200">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">Pengaturan Identitas Sekolah &amp; Kop Surat</h2>
-            <p class="text-xs text-slate-600">Dapat disesuaikan untuk sekolah lain. Kredit pengembang aplikasi tetap tercatat sebagai RekaCiptaDigital.</p>
+            <p class="text-xs text-slate-600">Dapat disesuaikan untuk sekolah lain. Kredit pengembang aplikasi tetap tercatat sebagai Mas Operator Tem1.</p>
           </div>
           <button type="button" onclick="saveSchoolSettings()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
             Simpan Identitas Sekolah
@@ -861,7 +921,7 @@
 
   <!-- FOOTER RAPI MENEMPEL DI BAWAH -->
   <footer class="mt-auto bg-white border-t border-slate-200 py-4 px-4 text-center text-xs sm:text-sm text-slate-600 font-medium">
-    Aplikasi E-SPPD &amp; SPT Digital &bull; Dikembangkan oleh <span class="font-bold text-slate-900">RekaCiptaDigital (085328218211)</span>
+    Aplikasi E-SPPD &amp; SPT Digital &bull; Dikembangkan oleh <span class="font-bold text-slate-900">RekaCiptaDigital - 085328218211</span>
   </footer>
 
   <!-- ===================================================================== -->
@@ -1273,6 +1333,7 @@
       renderSubmissionsTable();
       renderRekapTable();
       refreshPreviewSelector();
+      if (typeof refreshLaporanSelector === "function") refreshLaporanSelector();
       if (isAdmin) {
         renderMasterSection();
       }
@@ -1284,7 +1345,7 @@
         return;
       }
 
-      const sections = ["form", "list", "rekap", "preview", "master"];
+      const sections = ["form", "list", "rekap", "preview", "laporan", "master"];
       sections.forEach(sec => {
         const el = document.getElementById(`section-${sec}`);
         const btn = document.getElementById(`tabBtn-${sec}`);
@@ -1308,6 +1369,7 @@
       if (tabName === "list") renderSubmissionsTable();
       if (tabName === "rekap") renderRekapTable();
       if (tabName === "preview") refreshPreviewSelector();
+      if (tabName === "laporan") refreshLaporanSelector();
       if (tabName === "master" && appState.isAdmin) renderMasterSection();
     }
 
@@ -1383,1333 +1445,13 @@
     }
 
     // =========================================================================
-    // UTILITAS UI, TOAST, TANGGAL & TERBILANG
+    // LAPORAN PERJALANAN DINAS (FORMAT PERSIS SESUAI LAMPIRAN)
     // =========================================================================
-    function showToast(message, type = "info") {
-      const box = document.getElementById("toastBox");
-      if (!box) return;
-      const styles = {
-        success: "bg-emerald-50 text-emerald-900 border-emerald-300",
-        error: "bg-rose-50 text-rose-900 border-rose-300",
-        info: "bg-blue-50 text-blue-900 border-blue-300"
-      };
-      box.className = `fixed top-4 right-4 z-50 max-w-sm rounded-xl shadow-lg border px-4 py-3 text-xs sm:text-sm font-bold transition-all duration-200 ${styles[type] || styles.info}`;
-      box.textContent = message;
-      box.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        box.classList.add("hidden");
-      }, 3400);
-    }
-
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    const BULAN_ID = [
-      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-    ];
-
-    const HARI_ID = [
-      "Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"
-    ];
-
-    function getNamaHariIndo(isoDate) {
-      if (!isoDate) return "-";
-      const d = new Date(isoDate + "T00:00:00");
-      if (isNaN(d.getTime())) return "-";
-      return HARI_ID[d.getDay()] || "-";
-    }
-
-    function formatTanggalIndo(isoDate) {
-      if (!isoDate) return "-";
-      const parts = isoDate.split("-");
-      if (parts.length !== 3) return isoDate;
-      const y = parseInt(parts[0], 10);
-      const m = parseInt(parts[1], 10) - 1;
-      const d = parseInt(parts[2], 10);
-      if (isNaN(y) || isNaN(m) || isNaN(d)) return isoDate;
-      return `${d} ${BULAN_ID[m] || ""} ${y}`;
-    }
-
-    function angkaTerbilang(n) {
-      const satuan = ["", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas"];
-      if (n < 12) return satuan[n];
-      if (n < 20) return angkaTerbilang(n - 10) + " belas";
-      if (n < 100) return satuan[Math.floor(n / 10)] + " puluh" + (n % 10 > 0 ? " " + angkaTerbilang(n % 10) : "");
-      return String(n);
-    }
-
-    function computeDaysDiff(startStr, endStr) {
-      if (!startStr || !endStr) return 1;
-      const start = new Date(startStr + "T00:00:00");
-      const end = new Date(endStr + "T00:00:00");
-      if (isNaN(start.getTime()) || isNaN(end.getTime())) return 1;
-      const diff = Math.round((end - start) / (1000 * 60 * 60 * 24)) + 1;
-      return diff < 1 ? 1 : diff;
-    }
-
-    function calculateDuration() {
-      const startInput = document.getElementById("tanggalBerangkat");
-      const endInput = document.getElementById("tanggalKembali");
-      const lamaInput = document.getElementById("lamaPerjalanan");
-
-      if (startInput.value && (!endInput.value || endInput.value < startInput.value)) {
-        endInput.value = startInput.value;
-      }
-      const days = computeDaysDiff(startInput.value, endInput.value);
-      lamaInput.value = `${days} Hari`;
-    }
-
-    // =========================================================================
-    // LOGIKA FORMULIR PENGAJUAN, PENGIKUT DINAMIS & EDIT
-    // =========================================================================
-    function setKategoriPelaksana(cat) {
-      document.getElementById("kategoriPelaksana").value = cat;
-      const btnGuru = document.getElementById("btnCatGuru");
-      const btnSiswa = document.getElementById("btnCatSiswa");
-      const labelNama = document.getElementById("labelNamaPelaksana");
-      const labelNip = document.getElementById("labelNipPelaksana");
-      const labelPangkat = document.getElementById("labelPangkatGolongan");
-
-      if (cat === "guru") {
-        btnGuru.className = "py-1.5 px-3.5 rounded-lg text-xs font-bold bg-sky-600 text-white shadow-xs transition cursor-pointer";
-        btnSiswa.className = "py-1.5 px-3.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer";
-        if (labelNama) labelNama.innerHTML = 'Nama Pegawai / Guru <span class="text-rose-600">*</span>';
-        if (labelNip) labelNip.textContent = "NIP / NIPPPK";
-        if (labelPangkat) labelPangkat.textContent = "Pangkat / Golongan";
-      } else {
-        btnSiswa.className = "py-1.5 px-3.5 rounded-lg text-xs font-bold bg-sky-600 text-white shadow-xs transition cursor-pointer";
-        btnGuru.className = "py-1.5 px-3.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer";
-        if (labelNama) labelNama.innerHTML = 'Nama Siswa <span class="text-rose-600">*</span>';
-        if (labelNip) labelNip.textContent = "NISN / NIS";
-        if (labelPangkat) labelPangkat.textContent = "Kelas";
-      }
-
-      populateQuickSelectDropdown();
-    }
-
-    function populateQuickSelectDropdown() {
-      const cat = document.getElementById("kategoriPelaksana").value;
-      const select = document.getElementById("quickSelectPerson");
-      select.innerHTML = `<option value="">-- Pilih Cepat Data ${cat === "guru" ? "Guru / Staf" : "Siswa"} --</option>`;
-
-      if (cat === "guru") {
-        appState.guruList.forEach(g => {
-          const opt = document.createElement("option");
-          opt.value = g.id;
-          opt.textContent = `${g.nama} (${g.jabatan})`;
-          select.appendChild(opt);
-        });
-      } else {
-        appState.siswaList.forEach(s => {
-          const opt = document.createElement("option");
-          opt.value = s.id;
-          opt.textContent = `${s.nama} - Kelas ${s.kelas} (NISN: ${s.nisn || "-"})`;
-          select.appendChild(opt);
-        });
-      }
-    }
-
-    function handleQuickSelect(personId) {
-      if (!personId) return;
-      const cat = document.getElementById("kategoriPelaksana").value;
-      if (cat === "guru") {
-        const g = appState.guruList.find(item => item.id === personId);
-        if (g) {
-          document.getElementById("namaPelaksana").value = g.nama;
-          if (!document.getElementById("namaPengusul").value) {
-            document.getElementById("namaPengusul").value = g.nama;
-          }
-          document.getElementById("nipPelaksana").value = g.nip || "-";
-          document.getElementById("pangkatGolongan").value = g.pangkat || "-";
-          document.getElementById("jabatanPelaksana").value = g.jabatan || "";
-          document.getElementById("tingkatBiaya").value = "Tingkat D";
-        }
-      } else {
-        const s = appState.siswaList.find(item => item.id === personId);
-        if (s) {
-          document.getElementById("namaPelaksana").value = s.nama;
-          document.getElementById("nipPelaksana").value = s.nisn ? `${s.nisn}` : "-";
-          document.getElementById("pangkatGolongan").value = `Kelas ${s.kelas}`;
-          document.getElementById("jabatanPelaksana").value = `Siswa Kelas ${s.kelas} / ${appState.settings.namaSekolahTitle}`;
-          document.getElementById("tingkatBiaya").value = "Tingkat D";
-        }
-      }
-    }
-
-    function addPengikutRow(data = { nama: "", nip: "", ket: "" }) {
-      const container = document.getElementById("pengikutContainer");
-      if (!container) return;
-      const row = document.createElement("div");
-      row.className = "pengikut-row grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white p-3 rounded-xl border border-slate-200 items-center";
-      row.innerHTML = `
-        <div class="sm:col-span-4">
-          <input type="text" class="pengikut-nama w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" placeholder="Nama Pengikut" value="${escapeHtml(data.nama || "")}" />
-        </div>
-        <div class="sm:col-span-4">
-          <input type="text" class="pengikut-nip w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" placeholder="NIP / NISN / Tgl Lahir" value="${escapeHtml(data.nip || "")}" />
-        </div>
-        <div class="sm:col-span-3">
-          <input type="text" class="pengikut-ket w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" placeholder="Jabatan / Kelas / Ket" value="${escapeHtml(data.ket || "")}" />
-        </div>
-        <div class="sm:col-span-1 text-right">
-          <button type="button" onclick="this.closest('.pengikut-row').remove()" class="px-2.5 py-2 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold cursor-pointer" title="Hapus baris pengikut">
-            &times;
-          </button>
-        </div>
-      `;
-      container.appendChild(row);
-    }
-
-    function collectPengikutList() {
-      const rows = document.querySelectorAll("#pengikutContainer .pengikut-row");
-      const list = [];
-      rows.forEach(row => {
-        const nama = row.querySelector(".pengikut-nama")?.value.trim() || "";
-        const nip = row.querySelector(".pengikut-nip")?.value.trim() || "";
-        const ket = row.querySelector(".pengikut-ket")?.value.trim() || "";
-        if (nama || nip || ket) {
-          list.push({ nama, nip, ket });
-        }
-      });
-      return list;
-    }
-
-    function togglePasalCustom() {
-      const val = document.getElementById("pasalAnggaranSelect").value;
-      const customInput = document.getElementById("pasalAnggaranCustom");
-      if (val === "Lainnya") {
-        customInput.classList.remove("hidden");
-        customInput.focus();
-      } else {
-        customInput.classList.add("hidden");
-      }
-    }
-
-    function resetFormPengajuan() {
-      document.getElementById("sppdForm").reset();
-      document.getElementById("editRecordId").value = "";
-      document.getElementById("formHeading").textContent = "Formulir Pengajuan SPPD & SPT Baru";
-      document.getElementById("btnSubmitLabel").textContent = "Simpan & Lihat Pratinjau Dokumen";
-      document.getElementById("tabFormLabel").textContent = "Formulir Pengajuan";
-
-      const todayIso = new Date().toISOString().split("T")[0];
-      document.getElementById("tingkatBiaya").value = "Tingkat D";
-      document.getElementById("kendaraan").value = "Kendaraan Umum";
-      document.getElementById("dasarSurat").value = "-";
-      document.getElementById("tempatBerangkat").value = appState.settings.namaSekolahTitle;
-      document.getElementById("kotaTujuanVisum").value = "Mungkid";
-      document.getElementById("tanggalBerangkat").value = todayIso;
-      document.getElementById("tanggalKembali").value = todayIso;
-      document.getElementById("lamaPerjalanan").value = "1 Hari";
-      document.getElementById("waktuMulai").value = "08:00";
-      document.getElementById("waktuSelesai").value = "Selesai";
-      document.getElementById("pengikutContainer").innerHTML = "";
-
-      document.getElementById("pembebananInstansi").value = appState.settings.namaSekolahTitle;
-      document.getElementById("pasalAnggaranSelect").value = "-";
-      document.getElementById("pasalAnggaranCustom").classList.add("hidden");
-      document.getElementById("pasalAnggaranCustom").value = "";
-      document.getElementById("keteranganLain").value = "-";
-      document.getElementById("dikeluarkanDi").value = appState.settings.kotaSurat || "Tempuran";
-      document.getElementById("tanggalSurat").value = todayIso;
-
-      document.getElementById("kodeNo").value = "094";
-      document.getElementById("nomorSppd").value = "";
-      document.getElementById("nomorSpt").value = "";
-
-      setKategoriPelaksana("guru");
-      calculateDuration();
-    }
-
-    function handleSaveSubmission(e) {
-      e.preventDefault();
-      const editId = document.getElementById("editRecordId").value;
-
-      if (editId && !appState.isAdmin) {
-        showToast("Akses ditolak. Hanya Admin TU yang dapat mengedit pengajuan.", "error");
-        return;
-      }
-
-      const pasalSel = document.getElementById("pasalAnggaranSelect").value;
-      const pasalCustom = document.getElementById("pasalAnggaranCustom").value.trim();
-      const pasalFinal = pasalSel === "Lainnya" ? (pasalCustom || "-") : pasalSel;
-
-      const tglBerangkat = document.getElementById("tanggalBerangkat").value;
-      const tglKembali = document.getElementById("tanggalKembali").value;
-      const tglSuratIso = document.getElementById("tanggalSurat").value || tglBerangkat;
-      const dikeluarkanDi = document.getElementById("dikeluarkanDi").value.trim() || appState.settings.kotaSurat || "Tempuran";
-      const lamaHari = computeDaysDiff(tglBerangkat, tglKembali);
-      const lamaCustomText = document.getElementById("lamaPerjalanan").value.trim() || `${lamaHari} Hari`;
-      const pengikutList = collectPengikutList();
-
-      const recordData = {
-        id: editId || "doc_" + Date.now(),
-        kategori: document.getElementById("kategoriPelaksana").value,
-        namaPengusul: document.getElementById("namaPengusul").value.trim(),
-        namaPelaksana: document.getElementById("namaPelaksana").value.trim(),
-        nipPelaksana: document.getElementById("nipPelaksana").value.trim() || "-",
-        pangkatGolongan: document.getElementById("pangkatGolongan").value.trim() || "-",
-        jabatanPelaksana: document.getElementById("jabatanPelaksana").value.trim(),
-        tingkatBiaya: document.getElementById("tingkatBiaya").value,
-        maksudPerjalanan: document.getElementById("maksudPerjalanan").value.trim(),
-        kendaraan: document.getElementById("kendaraan").value.trim() || "Kendaraan Umum",
-        tempatBerangkat: document.getElementById("tempatBerangkat").value.trim(),
-        tempatTujuan: document.getElementById("tempatTujuan").value.trim(),
-        kotaTujuanVisum: document.getElementById("kotaTujuanVisum").value.trim() || "Mungkid",
-        dasarSurat: document.getElementById("dasarSurat").value.trim() || "-",
-        tanggalBerangkat: tglBerangkat,
-        tanggalKembali: tglKembali,
-        waktuMulai: document.getElementById("waktuMulai").value.trim() || "08:00",
-        waktuSelesai: document.getElementById("waktuSelesai").value.trim() || "Selesai",
-        lamaHari: lamaHari,
-        lamaText: `${lamaCustomText} (${angkaTerbilang(lamaHari)})`,
-        lamaShort: lamaCustomText,
-        dikeluarkanDi: dikeluarkanDi,
-        tanggalSurat: tglSuratIso,
-        tempatTanggalSurat: `${dikeluarkanDi}, ${formatTanggalIndo(tglSuratIso)}`,
-        pengikutList: pengikutList,
-        pengikut: pengikutList.map((p, i) => `${i + 1}. ${p.nama}${p.nip ? " (" + p.nip + ")" : ""}${p.ket ? " - " + p.ket : ""}`).join("\n"),
-        pembebananInstansi: document.getElementById("pembebananInstansi").value.trim(),
-        pasalAnggaran: pasalFinal,
-        keteranganLain: document.getElementById("keteranganLain").value.trim() || "-",
-        status: "PENDING",
-        kodeNo: "094",
-        nomorSppd: "",
-        nomorSpt: "",
-        createdAt: new Date().toISOString()
-      };
-
-      let redirectToPreview = false;
-
-      if (editId) {
-        const idx = appState.submissions.findIndex(item => item.id === editId);
-        if (idx !== -1) {
-          const existing = appState.submissions[idx];
-          recordData.status = existing.status;
-          recordData.kodeNo = document.getElementById("kodeNo").value.trim() || existing.kodeNo || "094";
-          recordData.nomorSppd = document.getElementById("nomorSppd").value.trim() || existing.nomorSppd;
-          recordData.nomorSpt = document.getElementById("nomorSpt").value.trim() || existing.nomorSpt;
-          if (recordData.nomorSppd && recordData.nomorSpt) {
-            recordData.status = "APPROVED";
-            redirectToPreview = true;
-          }
-          appState.submissions[idx] = recordData;
-        }
-        showToast("Perubahan data SPPD & SPT berhasil disimpan.", "success");
-      } else {
-        if (appState.isAdmin) {
-          const noSppd = document.getElementById("nomorSppd").value.trim();
-          const noSpt = document.getElementById("nomorSpt").value.trim();
-          const kode = document.getElementById("kodeNo").value.trim() || "094";
-          recordData.kodeNo = kode;
-          if (noSppd && noSpt) {
-            recordData.nomorSppd = noSppd;
-            recordData.nomorSpt = noSpt;
-            recordData.status = "APPROVED";
-            redirectToPreview = true;
-          }
-        }
-        appState.submissions.unshift(recordData);
-        showToast(
-          recordData.status === "APPROVED"
-            ? "SPPD & SPT berhasil disimpan dan diterbitkan."
-            : "Pengajuan SPPD & SPT berhasil dikirim. Menunggu persetujuan & penomoran Admin TU.",
-          "success"
-        );
-      }
-
-      saveAppState();
-      pushToCloud(true);
-      resetFormPengajuan();
-      updateRoleUI();
-
-      if (redirectToPreview) {
-        openDocPreview(recordData.id);
-      } else {
-        switchTab("list");
-      }
-    }
-
-    function startEditSubmission(id) {
-      if (!appState.isAdmin) {
-        showToast("Akses ditolak. Hanya Admin TU yang dapat mengedit dokumen.", "error");
-        return;
-      }
-      const doc = appState.submissions.find(item => item.id === id);
-      if (!doc) return;
-
-      document.getElementById("editRecordId").value = doc.id;
-      document.getElementById("formHeading").textContent = "Edit Data SPPD & SPT (Admin TU)";
-      document.getElementById("btnSubmitLabel").textContent = "Simpan Perubahan";
-      document.getElementById("tabFormLabel").textContent = "Edit Dokumen";
-
-      setKategoriPelaksana(doc.kategori || "guru");
-      document.getElementById("namaPengusul").value = doc.namaPengusul || "";
-      document.getElementById("namaPelaksana").value = doc.namaPelaksana || "";
-      document.getElementById("nipPelaksana").value = doc.nipPelaksana || "";
-      document.getElementById("pangkatGolongan").value = doc.pangkatGolongan || "";
-      document.getElementById("jabatanPelaksana").value = doc.jabatanPelaksana || "";
-      document.getElementById("tingkatBiaya").value = doc.tingkatBiaya || "Tingkat D";
-      document.getElementById("maksudPerjalanan").value = doc.maksudPerjalanan || "";
-      document.getElementById("kendaraan").value = doc.kendaraan || "Kendaraan Umum";
-      document.getElementById("tempatBerangkat").value = doc.tempatBerangkat || "";
-      document.getElementById("tempatTujuan").value = doc.tempatTujuan || "";
-      document.getElementById("kotaTujuanVisum").value = doc.kotaTujuanVisum || "Mungkid";
-      document.getElementById("dasarSurat").value = doc.dasarSurat || "-";
-      document.getElementById("tanggalBerangkat").value = doc.tanggalBerangkat || "";
-      document.getElementById("tanggalKembali").value = doc.tanggalKembali || "";
-      document.getElementById("lamaPerjalanan").value = doc.lamaShort || `${doc.lamaHari || 1} Hari`;
-      document.getElementById("waktuMulai").value = doc.waktuMulai || "08:00";
-      document.getElementById("waktuSelesai").value = doc.waktuSelesai || "Selesai";
-
-      const pContainer = document.getElementById("pengikutContainer");
-      pContainer.innerHTML = "";
-      if (Array.isArray(doc.pengikutList) && doc.pengikutList.length > 0) {
-        doc.pengikutList.forEach(p => addPengikutRow(p));
-      }
-
-      document.getElementById("dikeluarkanDi").value = doc.dikeluarkanDi || appState.settings.kotaSurat || "Tempuran";
-      document.getElementById("tanggalSurat").value = doc.tanggalSurat || doc.tanggalBerangkat || "";
-      document.getElementById("pembebananInstansi").value = doc.pembebananInstansi || "";
-
-      const presetOptions = ["-", "Dana BOSP", "DAK"];
-      if (presetOptions.includes(doc.pasalAnggaran)) {
-        document.getElementById("pasalAnggaranSelect").value = doc.pasalAnggaran;
-        document.getElementById("pasalAnggaranCustom").classList.add("hidden");
-      } else {
-        document.getElementById("pasalAnggaranSelect").value = "Lainnya";
-        document.getElementById("pasalAnggaranCustom").classList.remove("hidden");
-        document.getElementById("pasalAnggaranCustom").value = doc.pasalAnggaran || "";
-      }
-
-      document.getElementById("keteranganLain").value = doc.keteranganLain || "-";
-      document.getElementById("kodeNo").value = doc.kodeNo || "094";
-      document.getElementById("nomorSppd").value = doc.nomorSppd || "";
-      document.getElementById("nomorSpt").value = doc.nomorSpt || "";
-
-      switchTab("form");
-    }
-
-    // =========================================================================
-    // DAFTAR PENGAJUAN, PERSETUJUAN & PENGHAPUSAN
-    // =========================================================================
-    function renderSubmissionsTable() {
-      const tbody = document.getElementById("submissionsTableBody");
-      if (!tbody) return;
-
-      const keyword = (document.getElementById("searchSubmission")?.value || "").toLowerCase();
-      const statusFilter = document.getElementById("filterStatus")?.value || "ALL";
-
-      const filtered = appState.submissions.filter(item => {
-        const matchStatus = statusFilter === "ALL" || item.status === statusFilter;
-        const text = `${item.namaPelaksana} ${item.tempatTujuan} ${item.maksudPerjalanan} ${item.nomorSppd} ${item.nomorSpt}`.toLowerCase();
-        const matchKey = !keyword || text.includes(keyword);
-        return matchStatus && matchKey;
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 px-4 text-center text-slate-500 font-medium">Belum ada data pengajuan yang sesuai filter.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((doc, idx) => {
-        const isApproved = doc.status === "APPROVED";
-        const badgeHtml = isApproved
-          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Disetujui</span>`
-          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">Menunggu Admin TU</span>`;
-
-        const nomorInfo = isApproved
-          ? `<div class="text-xs font-bold text-slate-900 mt-1">SPPD: ${escapeHtml(doc.nomorSppd)}</div>
-             <div class="text-xs text-slate-600">SPT: ${escapeHtml(doc.nomorSpt)}</div>`
-          : `<div class="text-xs text-slate-500 mt-1 italic">Nomor belum diterbitkan</div>`;
-
-        // Tombol Cetak aktif HANYA jika status APPROVED
-        const btnPrint = isApproved
-          ? `<button type="button" onclick="openDocPreview('${doc.id}')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">Pratinjau / Cetak</button>`
-          : `<span class="inline-block px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-400 text-xs font-semibold border border-slate-200 cursor-not-allowed" title="Menunggu persetujuan Admin TU">Terkunci</span>`;
-
-        // Tombol khusus Admin TU
-        let adminButtons = "";
-        if (appState.isAdmin) {
-          adminButtons = `
-            <button type="button" onclick="openApproveModal('${doc.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
-              ${isApproved ? "Ubah Nomor" : "Setujui"}
-            </button>
-            <button type="button" onclick="startEditSubmission('${doc.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition cursor-pointer">
-              Edit
-            </button>
-            <button type="button" onclick="promptDeleteSubmission('${doc.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition cursor-pointer">
-              Hapus
-            </button>
-          `;
-        }
-
-        return `
-          <tr class="hover:bg-slate-50/80 transition">
-            <td class="py-3.5 px-4 font-bold text-slate-700">${idx + 1}</td>
-            <td class="py-3.5 px-4">
-              <div class="font-bold text-slate-900">${escapeHtml(doc.namaPelaksana)}</div>
-              <div class="text-xs text-slate-600">${escapeHtml(doc.jabatanPelaksana)}</div>
-              <span class="inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-bold ${doc.kategori === "siswa" ? "bg-purple-100 text-purple-800" : "bg-blue-100 text-blue-800"}">
-                ${doc.kategori === "siswa" ? "Siswa" : "Guru / Staf"}
-              </span>
-            </td>
-            <td class="py-3.5 px-4 max-w-xs">
-              <div class="font-bold text-slate-800">${escapeHtml(doc.tempatTujuan)}</div>
-              <div class="text-xs text-slate-600 line-clamp-2">${escapeHtml(doc.maksudPerjalanan)}</div>
-            </td>
-            <td class="py-3.5 px-4 whitespace-nowrap">
-              <div class="text-xs font-bold text-slate-800">${formatTanggalIndo(doc.tanggalBerangkat)}</div>
-              <div class="text-xs text-slate-600">${escapeHtml(doc.lamaText)}</div>
-            </td>
-            <td class="py-3.5 px-4">
-              ${badgeHtml}
-              ${nomorInfo}
-            </td>
-            <td class="py-3.5 px-4 text-right">
-              <div class="flex flex-wrap items-center justify-end gap-1.5">
-                ${btnPrint}
-                ${adminButtons}
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function openApproveModal(docId) {
-      if (!appState.isAdmin) {
-        showToast("Akses ditolak. Khusus Admin TU.", "error");
-        return;
-      }
-      const doc = appState.submissions.find(item => item.id === docId);
-      if (!doc) return;
-
-      const year = new Date().getFullYear();
-      const urut = String(appState.submissions.filter(s => s.status === "APPROVED").length + 1).padStart(3, "0");
-
-      document.getElementById("approveDocId").value = doc.id;
-      document.getElementById("approveTargetInfo").textContent = `${doc.namaPelaksana} — ${doc.tempatTujuan}`;
-      document.getElementById("approveKodeNo").value = doc.kodeNo || "";
-      document.getElementById("approveNomorSppd").value = doc.nomorSppd || `94/${urut}/04.55.SMP/ ${year}`;
-      document.getElementById("approveNomorSpt").value = doc.nomorSpt || `800/${urut}/04.55.SMP/ ${year}`;
-
-      const modal = document.getElementById("approveModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeApproveModal() {
-      const modal = document.getElementById("approveModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function confirmApproveDocument(e) {
-      e.preventDefault();
-      if (!appState.isAdmin) return;
-
-      const docId = document.getElementById("approveDocId").value;
-      const idx = appState.submissions.findIndex(item => item.id === docId);
-      if (idx === -1) return;
-
-      appState.submissions[idx].kodeNo = document.getElementById("approveKodeNo").value.trim() || "094";
-      appState.submissions[idx].nomorSppd = document.getElementById("approveNomorSppd").value.trim();
-      appState.submissions[idx].nomorSpt = document.getElementById("approveNomorSpt").value.trim();
-      appState.submissions[idx].status = "APPROVED";
-
-      saveAppState();
-      pushToCloud(true);
-      closeApproveModal();
-      updateRoleUI();
-      showToast("Dokumen disetujui & nomor surat resmi diterbitkan.", "success");
-    }
-
-    function promptDeleteSubmission(docId) {
-      if (!appState.isAdmin) {
-        showToast("Akses ditolak. Hanya Admin TU yang dapat menghapus data.", "error");
-        return;
-      }
-      const doc = appState.submissions.find(item => item.id === docId);
-      if (!doc) return;
-
-      document.getElementById("confirmDeleteMessage").textContent = `Hapus pengajuan perjalanan dinas atas nama "${doc.namaPelaksana}" ke "${doc.tempatTujuan}"?`;
-      const modal = document.getElementById("confirmDeleteModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-
-      document.getElementById("btnConfirmDeleteAction").onclick = function () {
-        appState.submissions = appState.submissions.filter(item => item.id !== docId);
-        saveAppState();
-        pushToCloud(true);
-        closeDeleteModal();
-        updateRoleUI();
-        showToast("Data pengajuan berhasil dihapus.", "success");
-      };
-    }
-
-    function closeDeleteModal() {
-      const modal = document.getElementById("confirmDeleteModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    // =========================================================================
-    // REKAPITULASI PERJALANAN (MINGGUAN, BULANAN, TAHUNAN, SEMUA)
-    // =========================================================================
-    function initRekapDateControls() {
-      const now = new Date();
-      const todayIso = now.toISOString().split("T")[0];
-      const dayOfWeek = now.getDay();
-      const diffToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
-      const monday = new Date(now);
-      monday.setDate(now.getDate() - diffToMonday);
-      const sunday = new Date(monday);
-      sunday.setDate(monday.getDate() + 6);
-
-      const startEl = document.getElementById("rekapStartDate");
-      const endEl = document.getElementById("rekapEndDate");
-      const bulanEl = document.getElementById("rekapSelectBulan");
-      const tahunEl = document.getElementById("rekapSelectTahun");
-
-      if (startEl && !startEl.value) startEl.value = monday.toISOString().split("T")[0] || todayIso;
-      if (endEl && !endEl.value) endEl.value = sunday.toISOString().split("T")[0] || todayIso;
-      if (bulanEl) bulanEl.value = String(now.getMonth());
-
-      if (tahunEl) {
-        const currentYear = now.getFullYear();
-        const yearsSet = new Set([currentYear - 2, currentYear - 1, currentYear, currentYear + 1]);
-        appState.submissions.forEach(doc => {
-          if (doc.tanggalBerangkat) {
-            const y = parseInt(doc.tanggalBerangkat.slice(0, 4), 10);
-            if (!isNaN(y)) yearsSet.add(y);
-          }
-        });
-        const sortedYears = Array.from(yearsSet).sort((a, b) => b - a);
-        const prevVal = tahunEl.value || String(currentYear);
-        tahunEl.innerHTML = sortedYears.map(y => `<option value="${y}">${y}</option>`).join("");
-        tahunEl.value = sortedYears.includes(Number(prevVal)) ? prevVal : String(currentYear);
-      }
-    }
-
-    function onRekapDateChange() {
-      const startEl = document.getElementById("rekapStartDate");
-      const endEl = document.getElementById("rekapEndDate");
-      if (startEl && endEl && startEl.value && (!endEl.value || endEl.value < startEl.value)) {
-        endEl.value = startEl.value;
-      }
-      renderRekapTable();
-    }
-
-    function setRekapFilter(period) {
-      appState.rekapPeriod = period;
-      initRekapDateControls();
-
-      ["mingguan", "bulanan", "tahunan", "semua"].forEach(p => {
-        const btn = document.getElementById(`rekapFilter-${p}`);
-        if (!btn) return;
-        if (p === period) {
-          btn.className = "rekap-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition cursor-pointer";
-        } else {
-          btn.className = "rekap-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition cursor-pointer";
-        }
-      });
-
-      const controlsBox = document.getElementById("rekapDateControls");
-      const ctrlTanggal = document.getElementById("rekapControlTanggal");
-      const ctrlBulan = document.getElementById("rekapControlBulan");
-      const ctrlTahun = document.getElementById("rekapControlTahun");
-
-      if (period === "semua") {
-        controlsBox.classList.add("hidden");
-        controlsBox.classList.remove("flex");
-      } else {
-        controlsBox.classList.remove("hidden");
-        controlsBox.classList.add("flex");
-
-        ctrlTanggal.classList.toggle("hidden", period !== "mingguan");
-        ctrlTanggal.classList.toggle("flex", period === "mingguan");
-
-        ctrlBulan.classList.toggle("hidden", period !== "bulanan");
-        ctrlTahun.classList.toggle("hidden", period !== "bulanan" && period !== "tahunan");
-      }
-
-      renderRekapTable();
-    }
-
-    function getRekapPeriodLabel() {
-      const period = appState.rekapPeriod;
-      if (period === "mingguan") {
-        const s = document.getElementById("rekapStartDate")?.value || "";
-        const e = document.getElementById("rekapEndDate")?.value || "";
-        return `Periode Tanggal ${formatTanggalIndo(s)} s/d ${formatTanggalIndo(e)}`;
-      }
-      if (period === "bulanan") {
-        const bIdx = parseInt(document.getElementById("rekapSelectBulan")?.value || "0", 10);
-        const thn = document.getElementById("rekapSelectTahun")?.value || new Date().getFullYear();
-        return `Periode Bulan ${BULAN_ID[bIdx] || ""} ${thn}`;
-      }
-      if (period === "tahunan") {
-        const thn = document.getElementById("rekapSelectTahun")?.value || new Date().getFullYear();
-        return `Periode Tahun ${thn}`;
-      }
-      return "Semua Periode";
-    }
-
-    function getFilteredApprovedDocsByPeriod() {
-      initRekapDateControls();
-      const startStr = document.getElementById("rekapStartDate")?.value || "";
-      const endStr = document.getElementById("rekapEndDate")?.value || "";
-      const selBulan = parseInt(document.getElementById("rekapSelectBulan")?.value || "0", 10);
-      const selTahun = parseInt(document.getElementById("rekapSelectTahun")?.value || String(new Date().getFullYear()), 10);
-
-      return appState.submissions.filter(doc => {
-        if (doc.status !== "APPROVED") return false;
-        if (appState.rekapPeriod === "semua") return true;
-
-        const iso = doc.tanggalBerangkat || "";
-        const d = new Date(iso + "T00:00:00");
-        if (isNaN(d.getTime())) return false;
-
-        if (appState.rekapPeriod === "mingguan") {
-          if (startStr && iso < startStr) return false;
-          if (endStr && iso > endStr) return false;
-          return true;
-        }
-        if (appState.rekapPeriod === "bulanan") {
-          return d.getMonth() === selBulan && d.getFullYear() === selTahun;
-        }
-        if (appState.rekapPeriod === "tahunan") {
-          return d.getFullYear() === selTahun;
-        }
-        return true;
-      });
-    }
-
-    function renderRekapTable() {
-      const docs = getFilteredApprovedDocsByPeriod();
-      const hintEl = document.getElementById("rekapActivePeriodHint");
-      if (hintEl) hintEl.textContent = getRekapPeriodLabel();
-
-      const map = new Map();
-      let totalDays = 0;
-
-      docs.forEach(doc => {
-        const key = `${doc.namaPelaksana}__${doc.nipPelaksana}`;
-        const days = Number(doc.lamaHari) || 1;
-        totalDays += days;
-
-        if (!map.has(key)) {
-          map.set(key, {
-            nama: doc.namaPelaksana,
-            nip: doc.nipPelaksana,
-            kategori: doc.kategori === "siswa" ? "Siswa" : "Guru / Staf",
-            trips: 0,
-            days: 0,
-            lastDest: doc.tempatTujuan
-          });
-        }
-        const entry = map.get(key);
-        entry.trips += 1;
-        entry.days += days;
-        entry.lastDest = doc.tempatTujuan;
-      });
-
-      const list = Array.from(map.values()).sort((a, b) => b.trips - a.trips);
-
-      document.getElementById("rekapTotalTrips").textContent = `${docs.length} Perjalanan`;
-      document.getElementById("rekapTotalDays").textContent = `${totalDays} Hari`;
-      document.getElementById("rekapTotalPersons").textContent = `${list.length} Orang`;
-
-      const tbody = document.getElementById("rekapTableBody");
-      if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 px-4 text-center text-slate-500 font-medium">Belum ada data perjalanan disetujui pada periode ini.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = list.map((row, idx) => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-3 px-4 font-bold text-slate-700">${idx + 1}</td>
-          <td class="py-3 px-4 font-bold text-slate-900">${escapeHtml(row.nama)}</td>
-          <td class="py-3 px-4 text-xs text-slate-600">${escapeHtml(row.nip)}</td>
-          <td class="py-3 px-4 text-xs font-semibold">${escapeHtml(row.kategori)}</td>
-          <td class="py-3 px-4 text-center font-extrabold text-blue-700">${row.trips}x</td>
-          <td class="py-3 px-4 text-center font-extrabold text-emerald-700">${row.days} Hari</td>
-          <td class="py-3 px-4 text-xs text-slate-700">${escapeHtml(row.lastDest)}</td>
-        </tr>
-      `).join("");
-    }
-
-    function printRekapReport() {
-      const docs = getFilteredApprovedDocsByPeriod();
-      const s = appState.settings;
-      const periodTitle = getRekapPeriodLabel();
-
-      const rowsHtml = docs.length === 0
-        ? `<tr><td colspan="6" style="text-align:center; padding:12px;">Tidak ada data perjalanan dinas disetujui pada periode ini.</td></tr>`
-        : docs.map((d, i) => `
-          <tr>
-            <td style="text-align:center;">${i + 1}</td>
-            <td>${escapeHtml(d.namaPelaksana)}<br><small>${escapeHtml(d.nipPelaksana)}</small></td>
-            <td>${escapeHtml(d.nomorSppd)}</td>
-            <td>${escapeHtml(d.tempatTujuan)}</td>
-            <td>${escapeHtml(d.maksudPerjalanan)}</td>
-            <td style="text-align:center;">${formatTanggalIndo(d.tanggalBerangkat)}<br>(${escapeHtml(d.lamaText)})</td>
-          </tr>
-        `).join("");
-
-      const htmlDoc = `<!DOCTYPE html>
-      <html>
-      <head>
-        <title>Laporan Rekap Perjalanan Dinas - ${escapeHtml(s.namaSekolahTitle)}</title>
-        <style>
-          body { font-family: 'Times New Roman', serif; font-size: 11pt; color: #000; padding: 15mm; }
-          h2, h3, p { margin: 2px 0; text-align: center; }
-          table { width: 100%; border-collapse: collapse; margin-top: 14px; }
-          th, td { border: 1px solid #000; padding: 6px; vertical-align: top; font-size: 10pt; }
-          th { background: #f1f5f9; }
-        </style>
-      </head>
-      <body>
-        <h3>${escapeHtml(s.pemkab)}</h3>
-        <h3>${escapeHtml(s.dinas)}</h3>
-        <h2>${escapeHtml(s.namaSekolah)}</h2>
-        <p style="font-size:9.5pt;">${escapeHtml(s.alamat)}</p>
-        <hr style="border: 1.5px solid #000; margin: 8px 0 14px 0;">
-        <h3>LAPORAN REKAPITULASI PERJALANAN DINAS</h3>
-        <p><strong>${escapeHtml(periodTitle)}</strong></p>
-        <table>
-          <thead>
-            <tr>
-              <th width="5%">No</th>
-              <th width="22%">Nama / NIP</th>
-              <th width="18%">Nomor SPPD</th>
-              <th width="17%">Tempat Tujuan</th>
-              <th width="23%">Maksud Perjalanan</th>
-              <th width="15%">Tanggal &amp; Lama</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-        <div style="margin-top: 28px; width: 42%; margin-left: 58%; text-align: left;">
-          <p style="text-align:left;">${escapeHtml(s.kotaSurat)}, ${formatTanggalIndo(new Date().toISOString().split("T")[0])}</p>
-          <p style="text-align:left; font-weight:bold;">KEPALA SEKOLAH</p>
-          <br><br><br>
-          <p style="text-align:left; font-weight:bold; text-decoration:underline;">${escapeHtml(s.namaKepsek)}</p>
-          <p style="text-align:left;">${escapeHtml(s.pangkatKepsek || "Pembina Tingkat I")}</p>
-          <p style="text-align:left;">NIP. ${escapeHtml(s.nipKepsek)}</p>
-        </div>
-        <script>window.onload = function() { window.print(); };<\/script>
-      </body>
-      </html>`;
-
-      openPrintWindowWithFallback(htmlDoc);
-    }
-
-    // =========================================================================
-    // PRATINJAU & CETAK 3 HALAMAN A4 (SPPD DEPAN, SPPD BELAKANG, SPT)
-    // =========================================================================
-    function getLogoHtml(side) {
-      const s = appState.settings;
-      if (side === "left") {
-        return s.logoLeft
-          ? `<img src="${s.logoLeft}" alt="Logo Kiri" style="width:72px; height:80px; object-fit:contain;" />`
-          : DEFAULT_LOGO_LEFT_SVG;
-      } else {
-        return s.logoRight
-          ? `<img src="${s.logoRight}" alt="Logo Kanan" style="width:74px; height:74px; object-fit:contain;" />`
-          : DEFAULT_LOGO_RIGHT_SVG;
-      }
-    }
-
-    function buildKopSuratHtml() {
-      const s = appState.settings;
-      return `
-        <table style="width:100%; border:none;">
-          <tr>
-            <td style="width:15%; text-align:center; vertical-align:middle; border:none;">${getLogoHtml("left")}</td>
-            <td style="width:70%; text-align:center; vertical-align:middle; border:none; font-family: Arial, Helvetica, sans-serif;">
-              <div style="font-size:13pt; font-weight:normal; letter-spacing:0.2px; line-height:1.2;">${escapeHtml(s.pemkab)}</div>
-              <div style="font-size:13pt; font-weight:normal; letter-spacing:0.2px; line-height:1.2;">${escapeHtml(s.dinas)}</div>
-              <div style="font-size:16.5pt; font-weight:bold; letter-spacing:0.3px; line-height:1.25;">${escapeHtml(s.namaSekolah)}</div>
-              <div style="font-size:9pt; line-height:1.25;">${escapeHtml(s.alamat)}</div>
-              <div style="font-size:9pt; line-height:1.25;">${escapeHtml(s.kontak)}</div>
-            </td>
-            <td style="width:15%; text-align:center; vertical-align:middle; border:none;">${getLogoHtml("right")}</td>
-          </tr>
-        </table>
-        <div class="kop-divider"></div>
-      `;
-    }
-
-    function renderThreePageA4Html(doc) {
-      const s = appState.settings;
-      const kotaVisum = doc.kotaTujuanVisum || doc.tempatTujuan || "Mungkid";
-      const dikeluarkanDi = doc.dikeluarkanDi || s.kotaSurat || "Tempuran";
-      const tglSuratFormatted = doc.tanggalSurat
-        ? formatTanggalIndo(doc.tanggalSurat)
-        : escapeHtml(doc.tempatTanggalSurat.replace(/^[^,]+,\s*/, ""));
-      const pangkatKepsek = s.pangkatKepsek || "Pembina Tingkat I";
-
-      const pList = Array.isArray(doc.pengikutList) ? doc.pengikutList : [];
-      const p1 = pList[0] || { nama: "", nip: "", ket: "" };
-      const p2 = pList[1] || { nama: "", nip: "", ket: "" };
-      const extraPengikut = pList.slice(2);
-
-      // HALAMAN 1: SPPD HALAMAN DEPAN (FORMAT ASLI SMPN 1 TEMPURAN SESUAI FOTO)
-      const page1 = `
-        <div class="a4-sheet" style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt;">
-          ${buildKopSuratHtml()}
-          <table style="width:100%; margin-bottom:8px; font-size:10pt;">
-            <tr>
-              <td style="width:54%; border:none;"></td>
-              <td style="width:14%; border:none; padding:1px 0;">Lembar Ke</td>
-              <td style="width:3%; border:none; padding:1px 0;">:</td>
-              <td style="width:29%; border:none; padding:1px 0;"></td>
-            </tr>
-            <tr>
-              <td style="border:none;"></td>
-              <td style="border:none; padding:1px 0;">Kode No</td>
-              <td style="border:none; padding:1px 0;">:</td>
-              <td style="border:none; padding:1px 0;">${doc.kodeNo && doc.kodeNo !== "094" ? escapeHtml(doc.kodeNo) : ""}</td>
-            </tr>
-            <tr>
-              <td style="border:none;"></td>
-              <td style="border:none; padding:1px 0;">Nomor</td>
-              <td style="border:none; padding:1px 0;">:</td>
-              <td style="border:none; padding:1px 0;">${escapeHtml(doc.nomorSppd)}</td>
-            </tr>
-          </table>
-
-          <div style="text-align:center; margin: 6px 0 12px 0;">
-            <div style="font-weight:bold; font-size:11.5pt; text-decoration:underline; letter-spacing:0.3px;">
-              SURAT PERINTAH PERJALANAN DINAS
-            </div>
-            <div style="font-size:10.5pt; margin-top:2px;">(S P P D)</div>
-          </div>
-
-          <table class="surat-border" style="font-size:9.8pt; line-height:1.3;">
-            <tr>
-              <td style="width:5%; text-align:center;">1.</td>
-              <td style="width:38%;" colspan="2">Pejabat yang memberi perintah</td>
-              <td style="width:57%;" colspan="2"><strong>KEPALA SEKOLAH</strong></td>
-            </tr>
-            <tr>
-              <td style="text-align:center;" rowspan="2">2.</td>
-              <td colspan="2" rowspan="2" style="vertical-align:middle;">Nama Pegawai</td>
-              <td colspan="2">${escapeHtml(doc.namaPelaksana)}</td>
-            </tr>
-            <tr>
-              <td colspan="2">${escapeHtml(doc.nipPelaksana)}</td>
-            </tr>
-            <tr>
-              <td style="text-align:center;">3.</td>
-              <td style="width:5%; text-align:center;">a.</td>
-              <td style="width:33%;">Pangkat/Golongan</td>
-              <td colspan="2">${escapeHtml(doc.pangkatGolongan)}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td style="text-align:center;">b.</td>
-              <td>Jabatan/Instansi</td>
-              <td colspan="2">${escapeHtml(doc.jabatanPelaksana)}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td style="text-align:center;">c.</td>
-              <td>Tingkat Biaya Perjalanan Dinas</td>
-              <td colspan="2">${escapeHtml(doc.tingkatBiaya)}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td colspan="2" style="vertical-align:middle;">Maksud Perjalanan Dinas</td>
-              <td colspan="2" style="min-height:36px; padding-top:8px; padding-bottom:8px;">${escapeHtml(doc.maksudPerjalanan)}</td>
-            </tr>
-            <tr>
-              <td style="text-align:center;">5.</td>
-              <td colspan="2">Kendaraan yang dipergunakan</td>
-              <td colspan="2">${escapeHtml(doc.kendaraan)}</td>
-            </tr>
-            <tr>
-              <td style="text-align:center;">6.</td>
-              <td style="text-align:center;">a.</td>
-              <td>Tempat berangkat</td>
-              <td colspan="2">${escapeHtml(doc.tempatBerangkat)}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td style="text-align:center;">b.</td>
-              <td>Tempat tujuan</td>
-              <td colspan="2">${escapeHtml(doc.tempatTujuan)}</td>
-            </tr>
-            <tr>
-              <td colspan="3" style="height:18px;"></td>
-              <td colspan="2"></td>
-            </tr>
-            <tr>
-              <td style="text-align:center;">7.</td>
-              <td style="text-align:center;">a.</td>
-              <td>Lamanya Perjalanan Dinas</td>
-              <td colspan="2">${escapeHtml(doc.lamaShort || doc.lamaText)}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td style="text-align:center;">b.</td>
-              <td>Tanggal berangkat</td>
-              <td colspan="2">${formatTanggalIndo(doc.tanggalBerangkat)}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td style="text-align:center;">c.</td>
-              <td>Tanggal kembali</td>
-              <td colspan="2">${formatTanggalIndo(doc.tanggalKembali)}</td>
-            </tr>
-            <tr>
-              <td style="text-align:center;">8</td>
-              <td colspan="2">Pengikut : Nama</td>
-              <td style="width:27%; border-right:none;">Tanggal Lahir</td>
-              <td style="width:30%; border-left:none;">Keterangan</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td style="text-align:center;">1</td>
-              <td>${escapeHtml(p1.nama)}</td>
-              <td style="border-right:none;">${escapeHtml(p1.nip)}</td>
-              <td style="border-left:none;">${escapeHtml(p1.ket)}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td style="text-align:center;">2.</td>
-              <td>${escapeHtml(p2.nama)}</td>
-              <td style="border-right:none;">${escapeHtml(p2.nip)}</td>
-              <td style="border-left:none;">${escapeHtml(p2.ket)}</td>
-            </tr>
-            ${extraPengikut.map((ep, idx) => `
-              <tr>
-                <td></td>
-                <td style="text-align:center;">${idx + 3}.</td>
-                <td>${escapeHtml(ep.nama)}</td>
-                <td style="border-right:none;">${escapeHtml(ep.nip)}</td>
-                <td style="border-left:none;">${escapeHtml(ep.ket)}</td>
-              </tr>
-            `).join("")}
-            <tr>
-              <td style="text-align:center;">8</td>
-              <td colspan="2">Pembebanan Anggaran</td>
-              <td colspan="2"></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td style="text-align:center;">a.</td>
-              <td>Instansi</td>
-              <td colspan="2">${escapeHtml(doc.pembebananInstansi)}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td style="text-align:center;">b.</td>
-              <td>Pasal Anggaran</td>
-              <td colspan="2">${escapeHtml(doc.pasalAnggaran || "-")}</td>
-            </tr>
-            <tr>
-              <td style="text-align:center;">9.</td>
-              <td colspan="2">Keterangan lain-lain</td>
-              <td colspan="2">${escapeHtml(doc.keteranganLain || "-")}</td>
-            </tr>
-          </table>
-
-          <table style="width:100%; margin-top:14px; font-size:10pt;">
-            <tr>
-              <td style="width:48%; border:none;"></td>
-              <td style="width:52%; border:none;">
-                <table style="width:100%; border:none; font-size:10pt;">
-                  <tr>
-                    <td style="width:34%; border:none; padding:1px 0;">Dikeluarkan di</td>
-                    <td style="width:4%; border:none; padding:1px 0;">:</td>
-                    <td style="border:none; padding:1px 0;">${escapeHtml(dikeluarkanDi)}</td>
-                  </tr>
-                  <tr>
-                    <td style="border:none; padding:1px 0;">pada tanggal</td>
-                    <td style="border:none; padding:1px 0;">:</td>
-                    <td style="border:none; padding:1px 0;">${tglSuratFormatted}</td>
-                  </tr>
-                </table>
-                <div style="text-align:center; margin-top:8px;">
-                  <div style="font-weight:bold;">KEPALA SEKOLAH</div>
-                  <div style="height:54px;"></div>
-                  <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(s.namaKepsek)}</div>
-                  <div>${escapeHtml(pangkatKepsek)}</div>
-                  <div>NIP. ${escapeHtml(s.nipKepsek)}</div>
-                </div>
-              </td>
-            </tr>
-          </table>
-        </div>
-      `;
-
-      // HALAMAN 2: SPPD HALAMAN BELAKANG (SESUAI GAMBAR REFERENSI 1)
-      const namaBendahara = s.namaBendahara || "NANIK YULIYATI, S.Pd.";
-      const nipBendahara = s.nipBendahara || "197607162022212009";
-      const page2 = `
-        <div class="a4-sheet" style="font-family: Arial, Helvetica, sans-serif; font-size: 9.8pt;">
-          <table class="surat-border" style="font-size:9.8pt; line-height:1.3;">
-            <tr>
-              <td style="width:5%; text-align:center;">11</td>
-              <td style="width:45%;"></td>
-              <td style="width:5%; text-align:center;">1.</td>
-              <td style="width:45%;">
-                <table style="width:100%; border:none; font-size:9.8pt;">
-                  <tr><td style="width:42%; border:none; padding:1px 0;">Berangkat dari</td><td style="width:4%; border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${escapeHtml(dikeluarkanDi)}</td></tr>
-                  <tr><td colspan="3" style="border:none; padding:1px 0;">(Tempat Kedudukan)</td></tr>
-                  <tr><td style="border:none; padding:1px 0;">Ke</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${escapeHtml(kotaVisum)}</td></tr>
-                  <tr><td style="border:none; padding:1px 0;">Pada Tanggal</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${formatTanggalIndo(doc.tanggalBerangkat)}</td></tr>
-                </table>
-                <div style="margin-top:10px; font-size:9.8pt;">
-                  <div>Bendahara BOSP,</div>
-                  <div style="height:56px;"></div>
-                  <div style="text-decoration:underline;">${escapeHtml(namaBendahara)}</div>
-                  <div>NIP. ${escapeHtml(nipBendahara)}</div>
-                </div>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="text-align:center;">II.</td>
-              <td>
-                <table style="width:100%; border:none; font-size:9.8pt;">
-                  <tr><td style="width:40%; border:none; padding:1px 0;">Tiba</td><td style="width:4%; border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${escapeHtml(doc.tempatTujuan)}</td></tr>
-                  <tr><td style="border:none; padding:1px 0;">Pada Tanggal</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${formatTanggalIndo(doc.tanggalBerangkat)}</td></tr>
-                  <tr><td style="border:none; padding:1px 0;">Kepala</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">..................</td></tr>
-                </table>
-                <div style="height:82px;"></div>
-              </td>
-              <td></td>
-              <td>
-                <table style="width:100%; border:none; font-size:9.8pt;">
-                  <tr><td style="width:40%; border:none; padding:1px 0;">Tiba</td><td style="width:4%; border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${escapeHtml(doc.tempatTujuan)}</td></tr>
-                  <tr><td style="border:none; padding:1px 0;">Pada Tanggal</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${formatTanggalIndo(doc.tanggalKembali)}</td></tr>
-                  <tr><td style="border:none; padding:1px 0;">Kepala</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">..................</td></tr>
-                </table>
-                <div style="height:82px;"></div>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="text-align:center;">IV.</td>
-              <td>
-                <table style="width:100%; border:none; font-size:9.8pt;">
-                  <tr><td style="width:40%; border:none; padding:1px 0;">Tiba</td><td style="width:4%; border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${escapeHtml(dikeluarkanDi)}</td></tr>
-                  <tr><td style="border:none; padding:1px 0;">Pada Tanggal</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${formatTanggalIndo(doc.tanggalKembali)}</td></tr>
-                </table>
-                <div style="margin-top:2px; font-size:9.8pt;">
-                  <div>Penanggungjawab Anggaran</div>
-                  <div style="height:64px;"></div>
-                  <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(s.namaKepsek)}</div>
-                  <div>NIP. ${escapeHtml(s.nipKepsek)}</div>
-                </div>
-              </td>
-              <td colspan="2" style="font-size:9.8pt; vertical-align:top; padding-top:8px;">
-                Telah diperiksa, dengan keterangan bahwa perjalanan tersebut di atas dilakukan atas perintahnya dan semata-mata untuk kepentingan jabatan dalam waktu yang sesingkat-singkatnya
-              </td>
-            </tr>
-
-            <tr>
-              <td style="text-align:center;">V.</td>
-              <td colspan="3" style="font-size:9.8pt;">
-                Catatan Lain-lain${doc.keteranganLain && doc.keteranganLain !== "-" ? " : " + escapeHtml(doc.keteranganLain) : ""}
-              </td>
-            </tr>
-
-            <tr>
-              <td style="text-align:center; vertical-align:middle;">VI.</td>
-              <td colspan="3" style="font-size:9.5pt; line-height:1.35;">
-                PERHATIAN:<br>
-                Pengguna Anggaran/Kuasa Pengguna Anggaran yang menerbitkan SPD, pejabat/pegawai/pihak lain yang melakukan perjalanan dinas, para pejabat yang mengesahkan tanggal berangkat/tiba, serta bendahara pengeluaran bertanggung jawab berdasarkan peraturan-peraturan Keuangan Daerah apabila negara menderita rugi akibat kesalahan, kelalaian, dan kealpaannya.
-              </td>
-            </tr>
-          </table>
-        </div>
-      `;
-
-      // HALAMAN 3: SURAT PERINTAH TUGAS (SPT SESUAI GAMBAR REFERENSI 2)
-      const dasarText = escapeHtml(doc.dasarSurat || "-");
-      const hariBerangkat = getNamaHariIndo(doc.tanggalBerangkat);
-      const hariKembali = getNamaHariIndo(doc.tanggalKembali);
-
-      let pengikutSptHtml = "";
-      if (pList.length > 0) {
-        pengikutSptHtml = `
-          <div style="margin-top:8px;">
-            <div style="font-weight:bold; margin-bottom:3px;">Pengikut :</div>
-            <table class="surat-border" style="width:100%; font-size:9.5pt;">
-              <tr>
-                <th style="width:7%; text-align:center;">No</th>
-                <th style="width:38%;">Nama</th>
-                <th style="width:27%;">NIP / NISN</th>
-                <th style="width:28%;">Jabatan / Kelas</th>
-              </tr>
-              ${pList.map((p, idx) => `
-                <tr>
-                  <td style="text-align:center;">${idx + 1}.</td>
-                  <td>${escapeHtml(p.nama)}</td>
-                  <td>${escapeHtml(p.nip || "-")}</td>
-                  <td>${escapeHtml(p.ket || "-")}</td>
-                </tr>
-              `).join("")}
-            </table>
-          </div>
-        `;
-      }
-
-      const page3 = `
-        <div class="a4-sheet" style="font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt;">
-          ${buildKopSuratHtml()}
-          <div style="text-align:center; margin: 12px 0 18px 0;">
-            <div style="font-size:12pt; font-weight:bold; letter-spacing:0.3px;">SURAT PERINTAH TUGAS</div>
-            <div style="font-size:10.5pt; margin-top:2px;">NOMOR : ${escapeHtml(doc.nomorSpt)}</div>
-          </div>
-
-          <table style="width:100%; border:none; font-size:10.5pt; margin-bottom:14px;">
-            <tr>
-              <td style="width:16%; vertical-align:top; border:none; font-weight:bold;">Dasar</td>
-              <td style="width:4%; vertical-align:top; border:none;">:</td>
-              <td style="width:80%; vertical-align:top; border:none; text-align:justify;">${dasarText}</td>
-            </tr>
-          </table>
-
-          <div style="text-align:center; font-weight:bold; font-size:10.5pt; letter-spacing:0.5px; margin: 14px 0 16px 0;">
-            MEMERINTAHKAN
-          </div>
-
-          <table style="width:100%; border:none; font-size:10.5pt; margin-bottom:16px;">
-            <tr>
-              <td style="width:16%; vertical-align:top; border:none; font-weight:bold;">Kepada</td>
-              <td style="width:4%; vertical-align:top; border:none;">:</td>
-              <td style="width:80%; vertical-align:top; border:none;">
-                <table style="width:100%; border:none; font-size:10.5pt;">
-                  <tr>
-                    <td style="width:27%; border:none; padding:2px 0; font-weight:bold;">Nama</td>
-                    <td style="width:3%; border:none; padding:2px 0;">:</td>
-                    <td style="border:none; padding:2px 0;">${escapeHtml(doc.namaPelaksana)}</td>
-                  </tr>
-                  <tr>
-                    <td style="border:none; padding:2px 0; font-weight:bold;">Pangkat/Gol.</td>
-                    <td style="border:none; padding:2px 0;">:</td>
-                    <td style="border:none; padding:2px 0;">${escapeHtml(doc.pangkatGolongan)}</td>
-                  </tr>
-                  <tr>
-                    <td style="border:none; padding:2px 0; font-weight:bold;">NIP</td>
-                    <td style="border:none; padding:2px 0;">:</td>
-                    <td style="border:none; padding:2px 0;">${escapeHtml(doc.nipPelaksana)}</td>
-                  </tr>
-                  <tr>
-                    <td style="border:none; padding:2px 0; font-weight:bold; vertical-align:top;">Jabatan</td>
-                    <td style="border:none; padding:2px 0; vertical-align:top;">:</td>
-                    <td style="border:none; padding:2px 0;">${escapeHtml(doc.jabatanPelaksana)}</td>
-                  </tr>
-                </table>
-                ${pengikutSptHtml}
-              </td>
-            </tr>
-          </table>
-
-          <table style="width:100%; border:none; font-size:10.5pt; margin-bottom:22px;">
-            <tr>
-              <td style="width:16%; vertical-align:top; border:none; font-weight:bold;">Untuk</td>
-              <td style="width:4%; vertical-align:top; border:none;">:</td>
-              <td style="width:80%; vertical-align:top; border:none;">
-                <div style="margin-bottom:6px;">${escapeHtml(doc.maksudPerjalanan)}</div>
-                <table style="width:100%; border:none; font-size:10.5pt;">
-                  <tr>
-                    <td style="width:27%; border:none; padding:2px 0;">Hari</td>
-                    <td style="width:3%; border:none; padding:2px 0;">:</td>
-                    <td style="width:30%; border:none; padding:2px 0; white-space:nowrap;">${escapeHtml(hariBerangkat)}</td>
-                    <td style="width:7%; border:none; padding:2px 0; text-align:center; font-weight:bold;">s/d</td>
-                    <td style="width:33%; border:none; padding:2px 0; padding-left:6px; white-space:nowrap;">${escapeHtml(hariKembali)}</td>
-                  </tr>
-                  <tr>
-                    <td style="border:none; padding:2px 0;">Waktu</td>
-                    <td style="border:none; padding:2px 0;">:</td>
-                    <td style="border:none; padding:2px 0; font-weight:bold; white-space:nowrap;">${escapeHtml(doc.waktuMulai || "08:00")}</td>
-                    <td style="border:none; padding:2px 0; text-align:center;">-</td>
-                    <td style="border:none; padding:2px 0; padding-left:6px; font-weight:bold; white-space:nowrap;">${escapeHtml(doc.waktuSelesai || "Selesai")}</td>
-                  </tr>
-                  <tr>
-                    <td style="border:none; padding:2px 0;">Tanggal</td>
-                    <td style="border:none; padding:2px 0;">:</td>
-                    <td style="border:none; padding:2px 0; white-space:nowrap;">${formatTanggalIndo(doc.tanggalBerangkat)}</td>
-                    <td style="border:none; padding:2px 0; text-align:center;">-</td>
-                    <td style="border:none; padding:2px 0; padding-left:6px; white-space:nowrap;">${formatTanggalIndo(doc.tanggalKembali)}</td>
-                  </tr>
-                  <tr>
-                    <td style="border:none; padding:2px 0; vertical-align:top;">Tempat</td>
-                    <td style="border:none; padding:2px 0; vertical-align:top;">:</td>
-                    <td colspan="3" style="border:none; padding:2px 0;">${escapeHtml(doc.tempatTujuan)}</td>
-                  </tr>
-                </table>
-              </td>
-            </tr>
-          </table>
-
-          <p style="font-size:10.5pt; line-height:1.4; margin-bottom:28px;">
-            Demikian surat tugas ini kami buat untuk dilaksanakan dengan penuh rasa tanggung jawab dan atas perhatiannya kami sampaikan terima kasih
-          </p>
-
-          <table style="width:100%; font-size:10.5pt;">
-            <tr>
-              <td style="width:45%; border:none;"></td>
-              <td style="width:55%; border:none;">
-                <table style="width:100%; border:none; font-size:10.5pt;">
-                  <tr>
-                    <td style="width:36%; border:none; padding:2px 0;">Dikeluarkan di</td>
-                    <td style="width:4%; border:none; padding:2px 0;">:</td>
-                    <td style="border:none; padding:2px 0;">${escapeHtml(dikeluarkanDi)}</td>
-                  </tr>
-                  <tr>
-                    <td style="border:none; padding:2px 0;">pada tanggal</td>
-                    <td style="border:none; padding:2px 0;">:</td>
-                    <td style="border:none; padding:2px 0;">${tglSuratFormatted}</td>
-                  </tr>
-                </table>
-                <div style="margin-top:14px; text-align:left;">
-                  <div style="font-weight:bold;">KEPALA SEKOLAH</div>
-                  <div style="height:62px;"></div>
-                  <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(s.namaKepsek)}</div>
-                  <div>${escapeHtml(pangkatKepsek)}</div>
-                  <div>NIP. ${escapeHtml(s.nipKepsek)}</div>
-                </div>
-              </td>
-            </tr>
-          </table>
-        </div>
-      `;
-
-      return page1 + page2 + page3;
-    }
-
-    function openDocPreview(docId) {
-      const doc = appState.submissions.find(item => item.id === docId);
-      if (!doc) return;
-      if (doc.status !== "APPROVED") {
-        showToast("Dokumen belum disetujui Admin TU. Tidak dapat dicetak.", "error");
-        return;
-      }
-      appState.selectedPreviewId = doc.id;
-      switchTab("preview");
-      selectPreviewDoc(doc.id);
-    }
-
-    function refreshPreviewSelector() {
-      const select = document.getElementById("previewSelector");
+    function refreshLaporanSelector() {
+      const select = document.getElementById("laporanSelector");
+      if (!select) return;
       const approvedDocs = appState.submissions.filter(d => d.status === "APPROVED");
+      const currentVal = select.value;
 
       select.innerHTML = `<option value="">-- Pilih Dokumen Disetujui (${approvedDocs.length}) --</option>`;
       approvedDocs.forEach(d => {
@@ -2719,90 +1461,232 @@
         select.appendChild(opt);
       });
 
-      if (appState.selectedPreviewId && approvedDocs.some(d => d.id === appState.selectedPreviewId)) {
-        select.value = appState.selectedPreviewId;
-        selectPreviewDoc(appState.selectedPreviewId);
+      if (currentVal && approvedDocs.some(d => d.id === currentVal)) {
+        select.value = currentVal;
+        selectLaporanDoc(currentVal);
       } else if (approvedDocs.length > 0) {
         select.value = approvedDocs[0].id;
-        selectPreviewDoc(approvedDocs[0].id);
+        selectLaporanDoc(approvedDocs[0].id);
       } else {
-        document.getElementById("previewEmptyState").classList.remove("hidden");
-        document.getElementById("previewWrapper").classList.add("hidden");
+        document.getElementById("laporanEmptyState").classList.remove("hidden");
+        document.getElementById("laporanPreviewWrapper").classList.add("hidden");
       }
     }
 
-    function selectPreviewDoc(docId) {
-      appState.selectedPreviewId = docId;
+    function selectLaporanDoc(docId) {
       const doc = appState.submissions.find(d => d.id === docId && d.status === "APPROVED");
-      const emptyBox = document.getElementById("previewEmptyState");
-      const wrapper = document.getElementById("previewWrapper");
-      const container = document.getElementById("printAreaContainer");
+      const hasilEl = document.getElementById("laporanHasilInput");
+      const tglEl = document.getElementById("laporanTanggalBuat");
 
       if (!doc) {
-        emptyBox.classList.remove("hidden");
-        wrapper.classList.add("hidden");
+        document.getElementById("laporanEmptyState").classList.remove("hidden");
+        document.getElementById("laporanPreviewWrapper").classList.add("hidden");
         return;
       }
 
-      emptyBox.classList.add("hidden");
-      wrapper.classList.remove("hidden");
-      container.innerHTML = renderThreePageA4Html(doc);
+      if (hasilEl) hasilEl.value = doc.hasilPerjalanan || "";
+      if (tglEl) tglEl.value = doc.tanggalLaporan || doc.tanggalKembali || doc.tanggalSurat || doc.tanggalBerangkat || "";
+      updateLaporanPreview();
     }
 
-    function openPrintWindowWithFallback(fullHtml) {
-      try {
-        const printWin = window.open("", "_blank", "width=900,height=750");
-        if (printWin && !printWin.closed) {
-          printWin.document.open();
-          printWin.document.write(fullHtml);
-          printWin.document.close();
-          return;
-        }
-      } catch (e) {
-        console.warn("Popup terblokir, beralih ke print frame langsung.");
-      }
-      window.print();
-    }
-
-    function printThreePageA4() {
-      const doc = appState.submissions.find(d => d.id === appState.selectedPreviewId && d.status === "APPROVED");
-      if (!doc) {
-        showToast("Pilih dokumen yang sudah disetujui terlebih dahulu.", "error");
+    function saveLaporanHasil() {
+      const docId = document.getElementById("laporanSelector")?.value;
+      const idx = appState.submissions.findIndex(d => d.id === docId);
+      if (idx === -1) {
+        showToast("Pilih dokumen SPPD disetujui terlebih dahulu.", "error");
         return;
       }
 
-      const pagesHtml = renderThreePageA4Html(doc);
+      appState.submissions[idx].hasilPerjalanan = document.getElementById("laporanHasilInput")?.value || "";
+      appState.submissions[idx].tanggalLaporan = document.getElementById("laporanTanggalBuat")?.value || "";
+      saveAppState();
+      pushToCloud(true);
+      updateLaporanPreview();
+      showToast("Hasil laporan perjalanan dinas berhasil disimpan.", "success");
+    }
+
+    function renderLaporanPerjalananHtml(doc) {
+      const s = appState.settings;
+      const pangkatKepsek = s.pangkatKepsek || "Pembina Tingkat I";
+      const tglLaporanIso = document.getElementById("laporanTanggalBuat")?.value || doc.tanggalLaporan || doc.tanggalKembali || doc.tanggalSurat || doc.tanggalBerangkat;
+      const tglLaporanFormatted = formatTanggalIndo(tglLaporanIso);
+      const hariBerangkat = getNamaHariIndo(doc.tanggalBerangkat);
+      const hariKembali = getNamaHariIndo(doc.tanggalKembali);
+      const hariText = (doc.tanggalBerangkat === doc.tanggalKembali)
+        ? hariBerangkat
+        : `${hariBerangkat} s/d ${hariKembali}`;
+      const tanggalPerjalananText = (doc.tanggalBerangkat === doc.tanggalKembali)
+        ? formatTanggalIndo(doc.tanggalBerangkat)
+        : `${formatTanggalIndo(doc.tanggalBerangkat)} s/d ${formatTanggalIndo(doc.tanggalKembali)}`;
+      const hasilRaw = document.getElementById("laporanHasilInput")?.value ?? doc.hasilPerjalanan ?? "";
+      const hasilHtml = hasilRaw.trim()
+        ? escapeHtml(hasilRaw).replace(/\n/g, "<br>")
+        : "&lt;uraian hasil perjalanan&gt;";
+
+      return `
+        <div class="a4-sheet" style="font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45;">
+          <table style="width:100%; border:none; font-size:10.5pt; margin-bottom:20px;">
+            <tr>
+              <td style="width:28%; border:none; padding:2px 0; font-weight:bold;">Kepada Yth.</td>
+              <td style="width:3%; border:none; padding:2px 0;">:</td>
+              <td style="width:69%; border:none; padding:2px 0;">Kepala ${escapeHtml(s.namaSekolahTitle || "SMP Negeri 1 Tempuran")}</td>
+            </tr>
+            <tr>
+              <td style="border:none; padding:2px 0; font-weight:bold;">Perihal</td>
+              <td style="border:none; padding:2px 0;">:</td>
+              <td style="border:none; padding:2px 0;">Laporan Pelaksanaan Perjalanan Dinas</td>
+            </tr>
+            <tr>
+              <td style="border:none; padding:2px 0; font-weight:bold;">Dari</td>
+              <td style="border:none; padding:2px 0;">:</td>
+              <td style="border:none; padding:2px 0;">${escapeHtml(doc.namaPelaksana)}</td>
+            </tr>
+            <tr>
+              <td style="border:none; padding:2px 0; font-weight:bold;">Tanggal</td>
+              <td style="border:none; padding:2px 0;"></td>
+              <td style="border:none; padding:2px 0;">${tglLaporanFormatted}</td>
+            </tr>
+          </table>
+
+          <div style="margin-bottom:6px;">Yang bertada tangan dibawah ini</div>
+          <table style="width:100%; border:none; font-size:10.5pt; margin-bottom:18px;">
+            <tr>
+              <td style="width:5%; border:none; padding:2px 0;">a.</td>
+              <td style="width:23%; border:none; padding:2px 0; font-weight:bold;">Nama</td>
+              <td style="width:3%; border:none; padding:2px 0;">:</td>
+              <td style="width:69%; border:none; padding:2px 0;">${escapeHtml(doc.namaPelaksana)}</td>
+            </tr>
+            <tr>
+              <td style="border:none; padding:2px 0;">b.</td>
+              <td style="border:none; padding:2px 0; font-weight:bold;">NIP</td>
+              <td style="border:none; padding:2px 0;">:</td>
+              <td style="border:none; padding:2px 0;">${escapeHtml(doc.nipPelaksana || "-")}</td>
+            </tr>
+            <tr>
+              <td style="border:none; padding:2px 0;">c.</td>
+              <td style="border:none; padding:2px 0; font-weight:bold;">Pangkat Gol./Ruang</td>
+              <td style="border:none; padding:2px 0;">:</td>
+              <td style="border:none; padding:2px 0;">${escapeHtml(doc.pangkatGolongan || "-")}</td>
+            </tr>
+            <tr>
+              <td style="border:none; padding:2px 0;">d.</td>
+              <td style="border:none; padding:2px 0; font-weight:bold;">Unit Kerja</td>
+              <td style="border:none; padding:2px 0;">:</td>
+              <td style="border:none; padding:2px 0;">${escapeHtml(doc.pembebananInstansi || s.namaSekolahTitle || "SMP Negeri 1 Tempuran")}</td>
+            </tr>
+          </table>
+
+          <div style="margin-bottom:6px;">Telah melakukan perjalanan Dinas pada :</div>
+          <table style="width:100%; border:none; font-size:10.5pt; margin-bottom:18px;">
+            <tr>
+              <td style="width:5%; border:none; padding:2px 0;">a.</td>
+              <td style="width:23%; border:none; padding:2px 0; font-weight:bold;">Hari</td>
+              <td style="width:3%; border:none; padding:2px 0;">:</td>
+              <td style="width:69%; border:none; padding:2px 0;">${escapeHtml(hariText)}</td>
+            </tr>
+            <tr>
+              <td style="border:none; padding:2px 0;">b.</td>
+              <td style="border:none; padding:2px 0; font-weight:bold;">Tanggal</td>
+              <td style="border:none; padding:2px 0;">:</td>
+              <td style="border:none; padding:2px 0;">${escapeHtml(tanggalPerjalananText)}</td>
+            </tr>
+            <tr>
+              <td style="border:none; padding:2px 0;">c.</td>
+              <td style="border:none; padding:2px 0; font-weight:bold;">Nama tempat yang dituju</td>
+              <td style="border:none; padding:2px 0;">:</td>
+              <td style="border:none; padding:2px 0;">${escapeHtml(doc.tempatTujuan)}</td>
+            </tr>
+            <tr>
+              <td style="border:none; padding:2px 0; vertical-align:top;">d.</td>
+              <td style="border:none; padding:2px 0; font-weight:bold; vertical-align:top;">Keperluan</td>
+              <td style="border:none; padding:2px 0; vertical-align:top;">:</td>
+              <td style="border:none; padding:2px 0; vertical-align:top;">${escapeHtml(doc.maksudPerjalanan)}</td>
+            </tr>
+            <tr>
+              <td style="border:none; padding:2px 0;">e.</td>
+              <td style="border:none; padding:2px 0; font-weight:bold;">Surat Perintah Tugas Nomor</td>
+              <td style="border:none; padding:2px 0;">:</td>
+              <td style="border:none; padding:2px 0;">${escapeHtml(doc.nomorSpt || "-")}</td>
+            </tr>
+          </table>
+
+          <div style="margin-bottom:4px;">Hasil melaksanakan perjalanan dinas sebagai berikut :</div>
+          <div style="min-height:95px; margin-bottom:18px; text-align:justify;">${hasilHtml}</div>
+
+          <div style="margin-bottom:36px;">Demikan laporan perjalanan dinas ini saya buat untuk dipergunakan sebagaimana mestinya.</div>
+
+          <table style="width:100%; border:none; font-size:10.5pt;">
+            <tr>
+              <td style="width:55%; border:none; vertical-align:top;">
+                <div>Mengetahui</div>
+                <div style="font-weight:bold;">Kepala Sekolah</div>
+                <div style="height:68px;"></div>
+                <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(s.namaKepsek)}</div>
+                <div>${escapeHtml(pangkatKepsek)}</div>
+                <div>NIP. ${escapeHtml(s.nipKepsek)}</div>
+              </td>
+              <td style="width:45%; border:none; vertical-align:top;">
+                <div>&nbsp;</div>
+                <div style="font-weight:bold;">Yang Membuat Laporan</div>
+                <div style="height:68px;"></div>
+                <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(doc.namaPelaksana)}</div>
+                <div>NIP. ${escapeHtml(doc.nipPelaksana || "-")}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
+    function updateLaporanPreview() {
+      const docId = document.getElementById("laporanSelector")?.value;
+      const doc = appState.submissions.find(d => d.id === docId && d.status === "APPROVED");
+      const emptyBox = document.getElementById("laporanEmptyState");
+      const wrapper = document.getElementById("laporanPreviewWrapper");
+      const container = document.getElementById("laporanPrintArea");
+
+      if (!doc) {
+        if (emptyBox) emptyBox.classList.remove("hidden");
+        if (wrapper) wrapper.classList.add("hidden");
+        return;
+      }
+
+      if (emptyBox) emptyBox.classList.add("hidden");
+      if (wrapper) wrapper.classList.remove("hidden");
+      if (container) container.innerHTML = renderLaporanPerjalananHtml(doc);
+    }
+
+    function printLaporanPerjalanan() {
+      const docId = document.getElementById("laporanSelector")?.value;
+      const doc = appState.submissions.find(d => d.id === docId && d.status === "APPROVED");
+      if (!doc) {
+        showToast("Pilih dokumen SPPD disetujui terlebih dahulu.", "error");
+        return;
+      }
+
+      const contentHtml = renderLaporanPerjalananHtml(doc);
       const printFullHtml = `<!DOCTYPE html>
       <html lang="id">
       <head>
         <meta charset="UTF-8" />
-        <title>Cetak SPPD &amp; SPT - ${escapeHtml(doc.namaPelaksana)}</title>
+        <title>Laporan Perjalanan Dinas - ${escapeHtml(doc.namaPelaksana)}</title>
         <style>
           @page { size: A4 portrait; margin: 0; }
           * { box-sizing: border-box; }
-          body { margin: 0; padding: 0; background: #fff; color: #000; font-family: 'Times New Roman', Times, serif; }
+          body { margin: 0; padding: 0; background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; }
           .a4-sheet {
             width: 210mm;
             min-height: 297mm;
-            padding: 12mm 15mm;
+            padding: 15mm 18mm;
             margin: 0 auto;
             background: #fff;
             color: #000;
-            line-height: 1.35;
-            page-break-after: always;
-            break-after: page;
-          }
-          .a4-sheet:last-child {
-            page-break-after: auto;
-            break-after: auto;
           }
           table { width: 100%; border-collapse: collapse; color: #000; }
-          .surat-border td, .surat-border th { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
-          .kop-divider { border-top: 3px solid #000; border-bottom: 1px solid #000; height: 2px; margin: 6px 0 10px 0; }
         </style>
       </head>
       <body>
-        ${pagesHtml}
+        ${contentHtml}
         <script>
           window.onload = function() {
             setTimeout(function() { window.print(); }, 250);
@@ -3214,6 +2098,986 @@
         }
       };
       reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // BOOTSTRAP APLIKASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    // KONTROL FORMULIR PENGAJUAN, DAFTAR, REKAP, PRATINJAU A4 & UTILITAS
+    // =========================================================================
+    let currentDeleteCallback = null;
+
+    function showToast(message, type = "info") {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = message;
+      let colorCls = "bg-slate-900 text-white border-slate-700";
+      if (type === "success") colorCls = "bg-emerald-600 text-white border-emerald-500";
+      else if (type === "error") colorCls = "bg-rose-600 text-white border-rose-500";
+      else if (type === "info") colorCls = "bg-blue-600 text-white border-blue-500";
+
+      box.className = `fixed top-4 right-4 z-50 max-w-sm rounded-xl shadow-lg border px-4 py-3 text-sm font-medium transition-all duration-200 ${colorCls}`;
+      box.classList.remove("hidden");
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3500);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getNamaHariIndo(isoDate) {
+      if (!isoDate) return "-";
+      const d = new Date(isoDate + "T00:00:00");
+      if (isNaN(d.getTime())) return "-";
+      const hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      return hari[d.getDay()];
+    }
+
+    function formatTanggalIndo(isoDate) {
+      if (!isoDate) return "-";
+      const d = new Date(isoDate + "T00:00:00");
+      if (isNaN(d.getTime())) return isoDate;
+      const bulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      return `${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function getLogoHtml(side) {
+      const s = appState.settings;
+      if (side === "left") {
+        if (s.logoLeft) return `<img src="${s.logoLeft}" alt="Logo Kiri" style="max-height:74px; max-width:74px; object-fit:contain;" />`;
+        return DEFAULT_LOGO_LEFT_SVG;
+      } else {
+        if (s.logoRight) return `<img src="${s.logoRight}" alt="Logo Kanan" style="max-height:74px; max-width:74px; object-fit:contain;" />`;
+        return DEFAULT_LOGO_RIGHT_SVG;
+      }
+    }
+
+    function setKategoriPelaksana(cat) {
+      const hidden = document.getElementById("kategoriPelaksana");
+      const btnGuru = document.getElementById("btnCatGuru");
+      const btnSiswa = document.getElementById("btnCatSiswa");
+      const lblNama = document.getElementById("labelNamaPelaksana");
+      const lblNip = document.getElementById("labelNipPelaksana");
+      const lblPangkat = document.getElementById("labelPangkatGolongan");
+
+      if (hidden) hidden.value = cat;
+
+      if (cat === "siswa") {
+        if (btnSiswa) btnSiswa.className = "py-1.5 px-3.5 rounded-lg text-xs font-bold bg-sky-600 text-white shadow-xs transition cursor-pointer";
+        if (btnGuru) btnGuru.className = "py-1.5 px-3.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer";
+        if (lblNama) lblNama.innerHTML = 'Nama Lengkap Siswa <span class="text-rose-600">*</span>';
+        if (lblNip) lblNip.textContent = "NISN";
+        if (lblPangkat) lblPangkat.textContent = "Kelas / Rombel";
+      } else {
+        if (btnGuru) btnGuru.className = "py-1.5 px-3.5 rounded-lg text-xs font-bold bg-sky-600 text-white shadow-xs transition cursor-pointer";
+        if (btnSiswa) btnSiswa.className = "py-1.5 px-3.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer";
+        if (lblNama) lblNama.innerHTML = 'Nama Pegawai / Guru <span class="text-rose-600">*</span>';
+        if (lblNip) lblNip.textContent = "NIP / NIPPPK";
+        if (lblPangkat) lblPangkat.textContent = "Pangkat / Golongan";
+      }
+
+      populateQuickSelectDropdown();
+    }
+
+    function populateQuickSelectDropdown() {
+      const sel = document.getElementById("quickSelectPerson");
+      if (!sel) return;
+      const cat = document.getElementById("kategoriPelaksana")?.value || "guru";
+      if (cat === "siswa") {
+        sel.innerHTML = `<option value="">-- Pilih Cepat Data Siswa --</option>`;
+        appState.siswaList.forEach(s => {
+          const opt = document.createElement("option");
+          opt.value = s.id;
+          opt.textContent = `${s.nama} (${s.kelas || "-"})`;
+          sel.appendChild(opt);
+        });
+      } else {
+        sel.innerHTML = `<option value="">-- Pilih Cepat Data Guru / Staf --</option>`;
+        appState.guruList.forEach(g => {
+          const opt = document.createElement("option");
+          opt.value = g.id;
+          opt.textContent = `${g.nama}${g.jabatan ? " - " + g.jabatan : ""}`;
+          sel.appendChild(opt);
+        });
+      }
+    }
+
+    function handleQuickSelect(id) {
+      if (!id) return;
+      const cat = document.getElementById("kategoriPelaksana")?.value || "guru";
+      if (cat === "siswa") {
+        const s = appState.siswaList.find(item => item.id === id);
+        if (!s) return;
+        document.getElementById("namaPelaksana").value = s.nama || "";
+        document.getElementById("nipPelaksana").value = s.nisn || "-";
+        document.getElementById("pangkatGolongan").value = s.kelas ? `Kelas ${s.kelas}` : "-";
+        document.getElementById("jabatanPelaksana").value = `Siswa / ${appState.settings.namaSekolahTitle || "SMP Negeri 1 Tempuran"}`;
+      } else {
+        const g = appState.guruList.find(item => item.id === id);
+        if (!g) return;
+        document.getElementById("namaPelaksana").value = g.nama || "";
+        document.getElementById("nipPelaksana").value = g.nip || "-";
+        document.getElementById("pangkatGolongan").value = g.pangkat || "-";
+        document.getElementById("jabatanPelaksana").value = g.jabatan || appState.settings.namaSekolahTitle || "SMP Negeri 1 Tempuran";
+      }
+    }
+
+    function calculateDuration() {
+      const start = document.getElementById("tanggalBerangkat")?.value;
+      const end = document.getElementById("tanggalKembali")?.value;
+      const lamaEl = document.getElementById("lamaPerjalanan");
+      if (!start || !end || !lamaEl) return;
+
+      const d1 = new Date(start + "T00:00:00");
+      const d2 = new Date(end + "T00:00:00");
+      if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return;
+
+      let diffDays = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+      if (diffDays < 1) {
+        diffDays = 1;
+        document.getElementById("tanggalKembali").value = start;
+      }
+      lamaEl.value = `${diffDays} Hari`;
+    }
+
+    function togglePasalCustom() {
+      const sel = document.getElementById("pasalAnggaranSelect")?.value;
+      const customInp = document.getElementById("pasalAnggaranCustom");
+      if (!customInp) return;
+      if (sel === "Lainnya") {
+        customInp.classList.remove("hidden");
+        customInp.focus();
+      } else {
+        customInp.classList.add("hidden");
+      }
+    }
+
+    function addPengikutRow(data = { nama: "", tglLahir: "", ket: "" }) {
+      const container = document.getElementById("pengikutContainer");
+      if (!container) return;
+      const row = document.createElement("div");
+      row.className = "pengikut-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2.5 rounded-xl border border-slate-200";
+      row.innerHTML = `
+        <input type="text" class="pengikut-nama sm:col-span-5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs" placeholder="Nama Pengikut" value="${escapeHtml(data.nama || "")}" />
+        <input type="text" class="pengikut-tgl sm:col-span-3 rounded-lg border border-slate-300 px-3 py-1.5 text-xs" placeholder="Tanggal Lahir" value="${escapeHtml(data.tglLahir || "")}" />
+        <input type="text" class="pengikut-ket sm:col-span-3 rounded-lg border border-slate-300 px-3 py-1.5 text-xs" placeholder="Keterangan" value="${escapeHtml(data.ket || "")}" />
+        <button type="button" onclick="this.parentElement.remove()" class="sm:col-span-1 px-2 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold cursor-pointer" title="Hapus baris">×</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function resetFormPengajuan() {
+      const form = document.getElementById("sppdForm");
+      if (form) form.reset();
+
+      const editId = document.getElementById("editRecordId");
+      if (editId) editId.value = "";
+
+      const heading = document.getElementById("formHeading");
+      if (heading) heading.textContent = "Formulir Pengajuan SPPD & SPT Baru";
+
+      const btnLabel = document.getElementById("btnSubmitLabel");
+      if (btnLabel) btnLabel.textContent = "Simpan & Lihat Pratinjau Dokumen";
+
+      const today = new Date().toISOString().slice(0, 10);
+      const tBerangkat = document.getElementById("tanggalBerangkat");
+      const tKembali = document.getElementById("tanggalKembali");
+      const tSurat = document.getElementById("tanggalSurat");
+      if (tBerangkat) tBerangkat.value = today;
+      if (tKembali) tKembali.value = today;
+      if (tSurat) tSurat.value = today;
+
+      const s = appState.settings;
+      if (document.getElementById("tempatBerangkat")) {
+        document.getElementById("tempatBerangkat").value = s.namaSekolahTitle || "SMP Negeri 1 Tempuran";
+      }
+      if (document.getElementById("pembebananInstansi")) {
+        document.getElementById("pembebananInstansi").value = s.namaSekolahTitle || "SMP Negeri 1 Tempuran";
+      }
+      if (document.getElementById("dikeluarkanDi")) {
+        document.getElementById("dikeluarkanDi").value = s.kotaSurat || "Tempuran";
+      }
+      if (document.getElementById("kotaTujuanVisum")) {
+        document.getElementById("kotaTujuanVisum").value = "Mungkid";
+      }
+      if (document.getElementById("lamaPerjalanan")) {
+        document.getElementById("lamaPerjalanan").value = "1 Hari";
+      }
+      if (document.getElementById("kendaraan")) {
+        document.getElementById("kendaraan").value = "Kendaraan Umum";
+      }
+      if (document.getElementById("waktuMulai")) {
+        document.getElementById("waktuMulai").value = "08:00";
+      }
+      if (document.getElementById("waktuSelesai")) {
+        document.getElementById("waktuSelesai").value = "Selesai";
+      }
+      if (document.getElementById("dasarSurat")) {
+        document.getElementById("dasarSurat").value = "-";
+      }
+      if (document.getElementById("keteranganLain")) {
+        document.getElementById("keteranganLain").value = "-";
+      }
+      if (document.getElementById("pasalAnggaranSelect")) {
+        document.getElementById("pasalAnggaranSelect").value = "-";
+      }
+      if (document.getElementById("pasalAnggaranCustom")) {
+        document.getElementById("pasalAnggaranCustom").classList.add("hidden");
+        document.getElementById("pasalAnggaranCustom").value = "";
+      }
+
+      const container = document.getElementById("pengikutContainer");
+      if (container) container.innerHTML = "";
+
+      setKategoriPelaksana("guru");
+    }
+
+    function handleSaveSubmission(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editRecordId")?.value;
+      const pasalSel = document.getElementById("pasalAnggaranSelect")?.value || "-";
+      const pasalAnggaran = pasalSel === "Lainnya"
+        ? (document.getElementById("pasalAnggaranCustom")?.value.trim() || "-")
+        : pasalSel;
+
+      const pengikut = Array.from(document.querySelectorAll(".pengikut-row"))
+        .map(row => ({
+          nama: row.querySelector(".pengikut-nama")?.value.trim() || "",
+          tglLahir: row.querySelector(".pengikut-tgl")?.value.trim() || "",
+          ket: row.querySelector(".pengikut-ket")?.value.trim() || ""
+        }))
+        .filter(p => p.nama !== "");
+
+      const tglBerangkat = document.getElementById("tanggalBerangkat").value;
+      const tglKembali = document.getElementById("tanggalKembali").value;
+      const d1 = new Date(tglBerangkat + "T00:00:00");
+      const d2 = new Date(tglKembali + "T00:00:00");
+      const lamaHari = (!isNaN(d1.getTime()) && !isNaN(d2.getTime()))
+        ? Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1)
+        : 1;
+
+      const existing = editId ? appState.submissions.find(item => item.id === editId) : null;
+      const isAdmin = appState.isAdmin;
+
+      const record = {
+        id: editId || `sppd_${Date.now()}`,
+        createdAt: existing ? existing.createdAt : new Date().toISOString(),
+        status: existing ? existing.status : (isAdmin ? "APPROVED" : "PENDING"),
+        kategori: document.getElementById("kategoriPelaksana").value || "guru",
+        namaPengusul: document.getElementById("namaPengusul").value.trim() || "-",
+        namaPelaksana: document.getElementById("namaPelaksana").value.trim(),
+        nipPelaksana: document.getElementById("nipPelaksana").value.trim() || "-",
+        pangkatGolongan: document.getElementById("pangkatGolongan").value.trim() || "-",
+        jabatanPelaksana: document.getElementById("jabatanPelaksana").value.trim(),
+        tingkatBiaya: document.getElementById("tingkatBiaya").value || "Tingkat D",
+        kendaraan: document.getElementById("kendaraan").value.trim() || "Kendaraan Umum",
+        maksudPerjalanan: document.getElementById("maksudPerjalanan").value.trim(),
+        dasarSurat: document.getElementById("dasarSurat").value.trim() || "-",
+        tempatBerangkat: document.getElementById("tempatBerangkat").value.trim(),
+        tempatTujuan: document.getElementById("tempatTujuan").value.trim(),
+        kotaTujuanVisum: document.getElementById("kotaTujuanVisum").value.trim() || "Mungkid",
+        lamaHari,
+        lamaShort: document.getElementById("lamaPerjalanan").value.trim() || `${lamaHari} Hari`,
+        tanggalBerangkat: tglBerangkat,
+        tanggalKembali: tglKembali,
+        waktuMulai: document.getElementById("waktuMulai").value.trim() || "08:00",
+        waktuSelesai: document.getElementById("waktuSelesai").value.trim() || "Selesai",
+        pengikut,
+        pembebananInstansi: document.getElementById("pembebananInstansi").value.trim() || appState.settings.namaSekolahTitle,
+        pasalAnggaran,
+        keteranganLain: document.getElementById("keteranganLain").value.trim() || "-",
+        dikeluarkanDi: document.getElementById("dikeluarkanDi").value.trim() || appState.settings.kotaSurat,
+        tanggalSurat: document.getElementById("tanggalSurat").value,
+        kodeNo: isAdmin ? (document.getElementById("kodeNo")?.value.trim() || existing?.kodeNo || "") : (existing?.kodeNo || ""),
+        nomorSppd: isAdmin ? (document.getElementById("nomorSppd")?.value.trim() || existing?.nomorSppd || "") : (existing?.nomorSppd || ""),
+        nomorSpt: isAdmin ? (document.getElementById("nomorSpt")?.value.trim() || existing?.nomorSpt || "") : (existing?.nomorSpt || ""),
+        hasilPerjalanan: existing?.hasilPerjalanan || "",
+        tanggalLaporan: existing?.tanggalLaporan || ""
+      };
+
+      if (existing) {
+        const idx = appState.submissions.findIndex(item => item.id === editId);
+        if (idx !== -1) appState.submissions[idx] = record;
+        showToast("Perubahan pengajuan berhasil disimpan.", "success");
+      } else {
+        appState.submissions.unshift(record);
+        showToast(isAdmin ? "Dokumen berhasil disimpan & disetujui." : "Pengajuan berhasil disimpan. Menunggu persetujuan Admin TU.", "success");
+      }
+
+      saveAppState();
+      pushToCloud(true);
+      resetFormPengajuan();
+      updateRoleUI();
+
+      if (record.status === "APPROVED") {
+        appState.selectedPreviewId = record.id;
+        switchTab("preview");
+        selectPreviewDoc(record.id);
+      } else {
+        switchTab("list");
+      }
+    }
+
+    function editSubmission(docId) {
+      const doc = appState.submissions.find(d => d.id === docId);
+      if (!doc) return;
+      switchTab("form");
+
+      document.getElementById("editRecordId").value = doc.id;
+      document.getElementById("formHeading").textContent = "Edit Pengajuan SPPD & SPT";
+      document.getElementById("btnSubmitLabel").textContent = "Simpan Perubahan";
+
+      setKategoriPelaksana(doc.kategori || "guru");
+      document.getElementById("namaPengusul").value = doc.namaPengusul || "";
+      document.getElementById("namaPelaksana").value = doc.namaPelaksana || "";
+      document.getElementById("nipPelaksana").value = doc.nipPelaksana || "-";
+      document.getElementById("pangkatGolongan").value = doc.pangkatGolongan || "-";
+      document.getElementById("jabatanPelaksana").value = doc.jabatanPelaksana || "";
+      document.getElementById("tingkatBiaya").value = doc.tingkatBiaya || "Tingkat D";
+      document.getElementById("kendaraan").value = doc.kendaraan || "Kendaraan Umum";
+      document.getElementById("maksudPerjalanan").value = doc.maksudPerjalanan || "";
+      document.getElementById("dasarSurat").value = doc.dasarSurat || "-";
+      document.getElementById("tempatBerangkat").value = doc.tempatBerangkat || "";
+      document.getElementById("tempatTujuan").value = doc.tempatTujuan || "";
+      document.getElementById("kotaTujuanVisum").value = doc.kotaTujuanVisum || "Mungkid";
+      document.getElementById("lamaPerjalanan").value = doc.lamaShort || `${doc.lamaHari || 1} Hari`;
+      document.getElementById("tanggalBerangkat").value = doc.tanggalBerangkat || "";
+      document.getElementById("tanggalKembali").value = doc.tanggalKembali || "";
+      document.getElementById("waktuMulai").value = doc.waktuMulai || "08:00";
+      document.getElementById("waktuSelesai").value = doc.waktuSelesai || "Selesai";
+      document.getElementById("pembebananInstansi").value = doc.pembebananInstansi || "";
+      document.getElementById("keteranganLain").value = doc.keteranganLain || "-";
+      document.getElementById("dikeluarkanDi").value = doc.dikeluarkanDi || "";
+      document.getElementById("tanggalSurat").value = doc.tanggalSurat || "";
+
+      if (["-", "Dana BOSP", "DAK"].includes(doc.pasalAnggaran)) {
+        document.getElementById("pasalAnggaranSelect").value = doc.pasalAnggaran;
+        document.getElementById("pasalAnggaranCustom").classList.add("hidden");
+      } else {
+        document.getElementById("pasalAnggaranSelect").value = "Lainnya";
+        document.getElementById("pasalAnggaranCustom").classList.remove("hidden");
+        document.getElementById("pasalAnggaranCustom").value = doc.pasalAnggaran || "";
+      }
+
+      if (appState.isAdmin) {
+        document.getElementById("kodeNo").value = doc.kodeNo || "";
+        document.getElementById("nomorSppd").value = doc.nomorSppd || "";
+        document.getElementById("nomorSpt").value = doc.nomorSpt || "";
+      }
+
+      const container = document.getElementById("pengikutContainer");
+      container.innerHTML = "";
+      if (Array.isArray(doc.pengikut)) {
+        doc.pengikut.forEach(p => addPengikutRow(p));
+      }
+    }
+
+    function openApproveModal(docId) {
+      if (!appState.isAdmin) return;
+      const doc = appState.submissions.find(d => d.id === docId);
+      if (!doc) return;
+      document.getElementById("approveDocId").value = doc.id;
+      document.getElementById("approveTargetInfo").textContent = `${doc.namaPelaksana} • ${doc.tempatTujuan}`;
+      document.getElementById("approveKodeNo").value = doc.kodeNo || "094";
+      document.getElementById("approveNomorSppd").value = doc.nomorSppd || `94/192/04.55.SMP/ ${new Date().getFullYear()}`;
+      document.getElementById("approveNomorSpt").value = doc.nomorSpt || `94/192/04.55.SMP/ ${new Date().getFullYear()}`;
+
+      const modal = document.getElementById("approveModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeApproveModal() {
+      const modal = document.getElementById("approveModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function confirmApproveDocument(e) {
+      e.preventDefault();
+      if (!appState.isAdmin) return;
+      const docId = document.getElementById("approveDocId").value;
+      const idx = appState.submissions.findIndex(d => d.id === docId);
+      if (idx === -1) return;
+
+      appState.submissions[idx].status = "APPROVED";
+      appState.submissions[idx].kodeNo = document.getElementById("approveKodeNo").value.trim();
+      appState.submissions[idx].nomorSppd = document.getElementById("approveNomorSppd").value.trim();
+      appState.submissions[idx].nomorSpt = document.getElementById("approveNomorSpt").value.trim();
+
+      saveAppState();
+      pushToCloud(true);
+      closeApproveModal();
+      updateRoleUI();
+      showToast("Dokumen disetujui & nomor surat resmi telah diterbitkan.", "success");
+    }
+
+    function requestDeleteSubmission(docId) {
+      const doc = appState.submissions.find(d => d.id === docId);
+      if (!doc) return;
+      document.getElementById("confirmDeleteMessage").textContent = `Apakah Anda yakin ingin menghapus pengajuan atas nama ${doc.namaPelaksana}?`;
+      currentDeleteCallback = () => {
+        appState.submissions = appState.submissions.filter(d => d.id !== docId);
+        saveAppState();
+        pushToCloud(true);
+        updateRoleUI();
+        closeDeleteModal();
+        showToast("Data pengajuan berhasil dihapus.", "info");
+      };
+      const btn = document.getElementById("btnConfirmDeleteAction");
+      btn.onclick = currentDeleteCallback;
+      const modal = document.getElementById("confirmDeleteModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeDeleteModal() {
+      const modal = document.getElementById("confirmDeleteModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function renderSubmissionsTable() {
+      const tbody = document.getElementById("submissionsTableBody");
+      if (!tbody) return;
+      const search = (document.getElementById("searchSubmission")?.value || "").toLowerCase().trim();
+      const filterStatus = document.getElementById("filterStatus")?.value || "ALL";
+
+      const filtered = appState.submissions.filter(d => {
+        if (filterStatus !== "ALL" && d.status !== filterStatus) return false;
+        if (!search) return true;
+        return (
+          String(d.namaPelaksana || "").toLowerCase().includes(search) ||
+          String(d.tempatTujuan || "").toLowerCase().includes(search) ||
+          String(d.nomorSppd || "").toLowerCase().includes(search) ||
+          String(d.maksudPerjalanan || "").toLowerCase().includes(search)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 px-4 text-center text-slate-500 text-sm">Belum ada data pengajuan yang sesuai.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((d, idx) => {
+        const isApproved = d.status === "APPROVED";
+        const statusBadge = isApproved
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Disetujui</span>`
+          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Menunggu</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-semibold text-slate-700">${idx + 1}</td>
+            <td class="py-3 px-4">
+              <div class="font-bold text-slate-900">${escapeHtml(d.namaPelaksana)}</div>
+              <div class="text-xs text-slate-500">${d.kategori === "siswa" ? "Siswa" : "Guru / Staf"} • ${escapeHtml(d.nipPelaksana || "-")}</div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-semibold text-slate-900">${escapeHtml(d.tempatTujuan)}</div>
+              <div class="text-xs text-slate-500 line-clamp-1">${escapeHtml(d.maksudPerjalanan)}</div>
+            </td>
+            <td class="py-3 px-4 text-xs text-slate-700">
+              <div class="font-semibold">${formatTanggalIndo(d.tanggalBerangkat)}</div>
+              <div>${escapeHtml(d.lamaShort || `${d.lamaHari || 1} Hari`)}</div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="text-xs font-bold text-slate-800 mb-1">${escapeHtml(d.nomorSppd || "Belum ada nomor")}</div>
+              ${statusBadge}
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+              ${isApproved ? `<button type="button" onclick="openPreviewForDoc('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">Cetak</button>` : ""}
+              ${appState.isAdmin && !isApproved ? `<button type="button" onclick="openApproveModal('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Setujui</button>` : ""}
+              <button type="button" onclick="editSubmission('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">Edit</button>
+              <button type="button" onclick="requestDeleteSubmission('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold cursor-pointer">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openPreviewForDoc(docId) {
+      appState.selectedPreviewId = docId;
+      switchTab("preview");
+      selectPreviewDoc(docId);
+    }
+
+    function setRekapFilter(period) {
+      appState.rekapPeriod = period;
+      ["mingguan", "bulanan", "tahunan", "semua"].forEach(p => {
+        const btn = document.getElementById(`rekapFilter-${p}`);
+        if (!btn) return;
+        btn.className = p === period
+          ? "rekap-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition cursor-pointer"
+          : "rekap-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition cursor-pointer";
+      });
+
+      const ctrlBox = document.getElementById("rekapDateControls");
+      const ctrlTgl = document.getElementById("rekapControlTanggal");
+      const ctrlBln = document.getElementById("rekapControlBulan");
+      const ctrlThn = document.getElementById("rekapControlTahun");
+
+      if (period === "semua") {
+        ctrlBox.classList.add("hidden");
+        ctrlBox.classList.remove("flex");
+      } else {
+        ctrlBox.classList.remove("hidden");
+        ctrlBox.classList.add("flex");
+        ctrlTgl.classList.toggle("hidden", period !== "mingguan");
+        ctrlTgl.classList.toggle("flex", period === "mingguan");
+        ctrlBln.classList.toggle("hidden", period !== "bulanan");
+        ctrlThn.classList.toggle("hidden", period === "mingguan");
+
+        const tahunSel = document.getElementById("rekapSelectTahun");
+        if (tahunSel && tahunSel.options.length === 0) {
+          const curY = new Date().getFullYear();
+          for (let y = curY - 3; y <= curY + 2; y++) {
+            const opt = document.createElement("option");
+            opt.value = y;
+            opt.textContent = y;
+            if (y === curY) opt.selected = true;
+            tahunSel.appendChild(opt);
+          }
+        }
+        const blnSel = document.getElementById("rekapSelectBulan");
+        if (blnSel && !blnSel.dataset.init) {
+          blnSel.value = String(new Date().getMonth());
+          blnSel.dataset.init = "1";
+        }
+        const sInp = document.getElementById("rekapStartDate");
+        const eInp = document.getElementById("rekapEndDate");
+        if (sInp && !sInp.value) {
+          const now = new Date();
+          const past = new Date(now.getTime() - 6 * 86400000);
+          sInp.value = past.toISOString().slice(0, 10);
+          eInp.value = now.toISOString().slice(0, 10);
+        }
+      }
+
+      renderRekapTable();
+    }
+
+    function onRekapDateChange() {
+      renderRekapTable();
+    }
+
+    function getFilteredRekapDocs() {
+      const approved = appState.submissions.filter(d => d.status === "APPROVED");
+      const p = appState.rekapPeriod;
+      if (p === "semua") return { docs: approved, label: "Semua Periode" };
+
+      if (p === "mingguan") {
+        const start = document.getElementById("rekapStartDate")?.value;
+        const end = document.getElementById("rekapEndDate")?.value;
+        const docs = approved.filter(d => {
+          if (!d.tanggalBerangkat) return false;
+          if (start && d.tanggalBerangkat < start) return false;
+          if (end && d.tanggalBerangkat > end) return false;
+          return true;
+        });
+        return { docs, label: `${formatTanggalIndo(start)} s/d ${formatTanggalIndo(end)}` };
+      }
+
+      if (p === "bulanan") {
+        const bln = parseInt(document.getElementById("rekapSelectBulan")?.value ?? new Date().getMonth(), 10);
+        const thn = parseInt(document.getElementById("rekapSelectTahun")?.value ?? new Date().getFullYear(), 10);
+        const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"][bln];
+        const docs = approved.filter(d => {
+          if (!d.tanggalBerangkat) return false;
+          const dt = new Date(d.tanggalBerangkat + "T00:00:00");
+          return dt.getMonth() === bln && dt.getFullYear() === thn;
+        });
+        return { docs, label: `Bulan ${namaBulan} ${thn}` };
+      }
+
+      const thn = parseInt(document.getElementById("rekapSelectTahun")?.value ?? new Date().getFullYear(), 10);
+      const docs = approved.filter(d => {
+        if (!d.tanggalBerangkat) return false;
+        return new Date(d.tanggalBerangkat + "T00:00:00").getFullYear() === thn;
+      });
+      return { docs, label: `Tahun ${thn}` };
+    }
+
+    function renderRekapTable() {
+      const tbody = document.getElementById("rekapTableBody");
+      if (!tbody) return;
+      const { docs, label } = getFilteredRekapDocs();
+      const hint = document.getElementById("rekapActivePeriodHint");
+      if (hint) hint.textContent = `Periode aktif: ${label}`;
+
+      let totalDays = 0;
+      const personMap = new Map();
+      docs.forEach(d => {
+        const days = parseInt(d.lamaHari, 10) || 1;
+        totalDays += days;
+        const key = `${d.namaPelaksana}|${d.nipPelaksana || "-"}`;
+        if (!personMap.has(key)) {
+          personMap.set(key, {
+            nama: d.namaPelaksana,
+            nip: d.nipPelaksana || "-",
+            kategori: d.kategori === "siswa" ? "Siswa" : "Guru / Staf",
+            trips: 0,
+            days: 0,
+            lastDest: d.tempatTujuan
+          });
+        }
+        const entry = personMap.get(key);
+        entry.trips += 1;
+        entry.days += days;
+      });
+
+      document.getElementById("rekapTotalTrips").textContent = `${docs.length} Perjalanan`;
+      document.getElementById("rekapTotalDays").textContent = `${totalDays} Hari`;
+      document.getElementById("rekapTotalPersons").textContent = `${personMap.size} Orang`;
+
+      if (personMap.size === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 px-4 text-center text-slate-500 text-sm">Belum ada perjalanan disetujui pada periode ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = Array.from(personMap.values()).map((p, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-semibold">${idx + 1}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${escapeHtml(p.nama)}</td>
+          <td class="py-3 px-4 text-slate-700">${escapeHtml(p.nip)}</td>
+          <td class="py-3 px-4 font-semibold">${p.kategori}</td>
+          <td class="py-3 px-4 text-center font-bold text-blue-700">${p.trips}x</td>
+          <td class="py-3 px-4 text-center font-bold text-emerald-700">${p.days} Hari</td>
+          <td class="py-3 px-4 text-slate-700">${escapeHtml(p.lastDest)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function printRekapReport() {
+      const { docs, label } = getFilteredRekapDocs();
+      if (docs.length === 0) {
+        showToast("Tidak ada data rekap untuk dicetak pada periode ini.", "info");
+        return;
+      }
+      const rows = docs.map((d, i) => `
+        <tr>
+          <td style="text-align:center;">${i + 1}</td>
+          <td>${escapeHtml(d.namaPelaksana)}</td>
+          <td>${escapeHtml(d.nipPelaksana || "-")}</td>
+          <td>${escapeHtml(d.tempatTujuan)}</td>
+          <td>${formatTanggalIndo(d.tanggalBerangkat)}</td>
+          <td style="text-align:center;">${escapeHtml(d.lamaShort || `${d.lamaHari} Hari`)}</td>
+        </tr>
+      `).join("");
+
+      const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8" /><title>Rekap Perjalanan Dinas</title>
+        <style>body{font-family:Arial,sans-serif;font-size:11pt;padding:20px;color:#000;} table{width:100%;border-collapse:collapse;margin-top:12px;} th,td{border:1px solid #000;padding:6px 8px;}</style>
+      </head><body>
+        <h2 style="margin:0;text-align:center;">REKAPITULASI PERJALANAN DINAS</h2>
+        <p style="margin:4px 0 12px 0;text-align:center;">${escapeHtml(appState.settings.namaSekolahTitle)} &bull; Periode: ${escapeHtml(label)}</p>
+        <table><thead><tr><th>No</th><th>Nama</th><th>NIP / NISN</th><th>Tujuan</th><th>Tanggal</th><th>Lama</th></tr></thead><tbody>${rows}</tbody></table>
+        <script>window.onload=function(){setTimeout(function(){window.print();},250);}<\/script>
+      </body></html>`;
+      openPrintWindowWithFallback(html);
+    }
+
+    function refreshPreviewSelector() {
+      const sel = document.getElementById("previewSelector");
+      if (!sel) return;
+      const approved = appState.submissions.filter(d => d.status === "APPROVED");
+      sel.innerHTML = `<option value="">-- Pilih Dokumen Disetujui (${approved.length}) --</option>`;
+      approved.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = `${d.nomorSppd || "-"} - ${d.namaPelaksana} (${d.tempatTujuan})`;
+        sel.appendChild(opt);
+      });
+
+      if (appState.selectedPreviewId && approved.some(d => d.id === appState.selectedPreviewId)) {
+        sel.value = appState.selectedPreviewId;
+        selectPreviewDoc(appState.selectedPreviewId);
+      } else if (approved.length > 0) {
+        sel.value = approved[0].id;
+        selectPreviewDoc(approved[0].id);
+      } else {
+        document.getElementById("previewEmptyState").classList.remove("hidden");
+        document.getElementById("previewWrapper").classList.add("hidden");
+      }
+    }
+
+    function selectPreviewDoc(docId) {
+      appState.selectedPreviewId = docId;
+      const doc = appState.submissions.find(d => d.id === docId && d.status === "APPROVED");
+      const emptyBox = document.getElementById("previewEmptyState");
+      const wrapper = document.getElementById("previewWrapper");
+      const container = document.getElementById("printAreaContainer");
+      if (!doc) {
+        emptyBox.classList.remove("hidden");
+        wrapper.classList.add("hidden");
+        return;
+      }
+      emptyBox.classList.add("hidden");
+      wrapper.classList.remove("hidden");
+      container.innerHTML = renderThreePageA4Html(doc);
+    }
+
+    function renderKopSuratHtml() {
+      const s = appState.settings;
+      return `
+        <table style="width:100%; border:none; margin-bottom:2px;">
+          <tr>
+            <td style="width:16%; border:none; text-align:center; vertical-align:middle;">${getLogoHtml("left")}</td>
+            <td style="width:68%; border:none; text-align:center; vertical-align:middle; line-height:1.2;">
+              <div style="font-size:12pt; font-weight:normal;">${escapeHtml(s.pemkab)}</div>
+              <div style="font-size:12pt; font-weight:normal;">${escapeHtml(s.dinas)}</div>
+              <div style="font-size:15pt; font-weight:bold;">${escapeHtml(s.namaSekolah)}</div>
+              <div style="font-size:8.5pt;">${escapeHtml(s.alamat)}</div>
+              <div style="font-size:8.5pt;">${escapeHtml(s.kontak)}</div>
+            </td>
+            <td style="width:16%; border:none; text-align:center; vertical-align:middle;">${getLogoHtml("right")}</td>
+          </tr>
+        </table>
+        <div class="kop-divider"></div>
+      `;
+    }
+
+    function renderThreePageA4Html(doc) {
+      const s = appState.settings;
+      const pangkatKepsek = s.pangkatKepsek || "Pembina Tingkat I";
+      const pengikutList = Array.isArray(doc.pengikut) ? doc.pengikut : [];
+      const row1 = pengikutList[0] || { nama: "", tglLahir: "", ket: "" };
+      const row2 = pengikutList[1] || { nama: "", tglLahir: "", ket: "" };
+      const hariBerangkat = getNamaHariIndo(doc.tanggalBerangkat);
+      const hariKembali = getNamaHariIndo(doc.tanggalKembali);
+
+      const page1 = `
+        <div class="a4-sheet">
+          ${renderKopSuratHtml()}
+          <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+            <table style="width:45%; border:none; font-size:10pt;">
+              <tr><td style="border:none; width:40%;">Lembar Ke</td><td style="border:none; width:5%;">:</td><td style="border:none;"></td></tr>
+              <tr><td style="border:none;">Kode No</td><td style="border:none;">:</td><td style="border:none;">${escapeHtml(doc.kodeNo || "")}</td></tr>
+              <tr><td style="border:none;">Nomor</td><td style="border:none;">:</td><td style="border:none;">${escapeHtml(doc.nomorSppd || "-")}</td></tr>
+            </table>
+          </div>
+          <div style="text-align:center; margin:8px 0 12px 0;">
+            <div style="font-weight:bold; text-decoration:underline; font-size:11.5pt;">SURAT PERINTAH PERJALANAN DINAS</div>
+            <div style="font-size:10.5pt;">(S P P D)</div>
+          </div>
+          <table class="surat-border" style="font-size:10pt;">
+            <tr><td style="width:5%;">1.</td><td style="width:37%;">Pejabat yang memberi perintah</td><td style="width:58%;"><strong>KEPALA SEKOLAH</strong></td></tr>
+            <tr>
+              <td>2.</td><td>Nama Pegawai</td>
+              <td><div>${escapeHtml(doc.namaPelaksana)}</div><div style="border-top:1px solid #000; margin-top:3px; padding-top:2px;">${escapeHtml(doc.nipPelaksana || "-")}</div></td>
+            </tr>
+            <tr><td>3.</td><td>a. &nbsp; Pangkat/Golongan</td><td>${escapeHtml(doc.pangkatGolongan || "-")}</td></tr>
+            <tr><td></td><td>b. &nbsp; Jabatan/Instansi</td><td>${escapeHtml(doc.jabatanPelaksana)}</td></tr>
+            <tr><td></td><td>c. &nbsp; Tingkat Biaya Perjalanan Dinas</td><td>${escapeHtml(doc.tingkatBiaya || "Tingkat D")}</td></tr>
+            <tr><td>4.</td><td>Maksud Perjalanan Dinas</td><td>${escapeHtml(doc.maksudPerjalanan)}</td></tr>
+            <tr><td>5.</td><td>Kendaraan yang dipergunakan</td><td>${escapeHtml(doc.kendaraan || "Kendaraan Umum")}</td></tr>
+            <tr><td>6.</td><td>a. &nbsp; Tempat berangkat</td><td>${escapeHtml(doc.tempatBerangkat)}</td></tr>
+            <tr><td></td><td>b. &nbsp; Tempat tujuan</td><td>${escapeHtml(doc.tempatTujuan)}</td></tr>
+            <tr><td>7.</td><td>a. &nbsp; Lamanya Perjalanan Dinas</td><td>${escapeHtml(doc.lamaShort || `${doc.lamaHari || 1} Hari`)}</td></tr>
+            <tr><td></td><td>b. &nbsp; Tanggal berangkat</td><td>${formatTanggalIndo(doc.tanggalBerangkat)}</td></tr>
+            <tr><td></td><td>c. &nbsp; Tanggal kembali</td><td>${formatTanggalIndo(doc.tanggalKembali)}</td></tr>
+            <tr><td>8.</td><td>Pengikut : Nama</td><td><span style="display:inline-block; width:45%;">Tanggal Lahir</span><span>Keterangan</span></td></tr>
+            <tr><td></td><td style="padding-left:20px;">1. ${escapeHtml(row1.nama)}</td><td><span style="display:inline-block; width:45%;">${escapeHtml(row1.tglLahir)}</span><span>${escapeHtml(row1.ket)}</span></td></tr>
+            <tr><td></td><td style="padding-left:20px;">2. ${escapeHtml(row2.nama)}</td><td><span style="display:inline-block; width:45%;">${escapeHtml(row2.tglLahir)}</span><span>${escapeHtml(row2.ket)}</span></td></tr>
+            <tr><td>8.</td><td>Pembebanan Anggaran</td><td></td></tr>
+            <tr><td></td><td>a. &nbsp; Instansi</td><td>${escapeHtml(doc.pembebananInstansi || s.namaSekolahTitle)}</td></tr>
+            <tr><td></td><td>b. &nbsp; Pasal Anggaran</td><td>${escapeHtml(doc.pasalAnggaran || "-")}</td></tr>
+            <tr><td>9.</td><td>Keterangan lain-lain</td><td>${escapeHtml(doc.keteranganLain || "-")}</td></tr>
+          </table>
+          <div style="display:flex; justify-content:flex-end; margin-top:20px;">
+            <table style="width:48%; border:none; font-size:10pt;">
+              <tr><td style="border:none; width:38%;">Dikeluarkan di</td><td style="border:none; width:5%;">:</td><td style="border:none;">${escapeHtml(doc.dikeluarkanDi || s.kotaSurat)}</td></tr>
+              <tr><td style="border:none;">pada tanggal</td><td style="border:none;">:</td><td style="border:none;">${formatTanggalIndo(doc.tanggalSurat)}</td></tr>
+              <tr><td colspan="3" style="border:none; text-align:center; padding-top:10px; font-weight:bold;">KEPALA SEKOLAH</td></tr>
+              <tr><td colspan="3" style="border:none; height:60px;"></td></tr>
+              <tr><td colspan="3" style="border:none; text-align:center;"><div style="font-weight:bold; text-decoration:underline;">${escapeHtml(s.namaKepsek)}</div><div>${escapeHtml(pangkatKepsek)}</div><div>NIP. ${escapeHtml(s.nipKepsek)}</div></td></tr>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const page2 = `
+        <div class="a4-sheet">
+          <table class="surat-border" style="font-size:10pt; width:100%;">
+            <tr>
+              <td style="width:50%; height:150px;"><strong>11</strong></td>
+              <td style="width:50%; height:150px;">
+                <table style="width:100%; border:none; font-size:9.5pt;">
+                  <tr><td style="border:none; width:8%; padding:1px 0;">1.</td><td style="border:none; width:34%; padding:1px 0;">Berangkat dari</td><td style="border:none; width:4%; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${escapeHtml(doc.dikeluarkanDi || s.kotaSurat)}</td></tr>
+                  <tr><td style="border:none; padding:1px 0;"></td><td colspan="3" style="border:none; padding:1px 0;">(Tempat Kedudukan)</td></tr>
+                  <tr><td style="border:none; padding:1px 0;"></td><td style="border:none; padding:1px 0;">Ke</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${escapeHtml(doc.kotaTujuanVisum || "Mungkid")}</td></tr>
+                  <tr><td style="border:none; padding:1px 0;"></td><td style="border:none; padding:1px 0;">Pada Tanggal</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${formatTanggalIndo(doc.tanggalBerangkat)}</td></tr>
+                </table>
+                <div style="margin-top:10px; padding-left:18px;">
+                  <div>Bendahara BOSP,</div>
+                  <div style="height:48px;"></div>
+                  <div style="text-decoration:underline;">${escapeHtml(s.namaBendahara || "NANIK YULIYATI, S.Pd.")}</div>
+                  <div>NIP. ${escapeHtml(s.nipBendahara || "197607162022212009")}</div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="height:150px;">
+                <table style="width:100%; border:none; font-size:9.5pt;">
+                  <tr><td style="border:none; width:10%; padding:1px 0;">II.</td><td style="border:none; width:30%; padding:1px 0;">Tiba</td><td style="border:none; width:4%; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${escapeHtml(doc.tempatTujuan)}</td></tr>
+                  <tr><td style="border:none; padding:1px 0;"></td><td style="border:none; padding:1px 0;">Pada Tanggal</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${formatTanggalIndo(doc.tanggalBerangkat)}</td></tr>
+                  <tr><td style="border:none; padding:1px 0;"></td><td style="border:none; padding:1px 0;">Kepala</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">..................</td></tr>
+                </table>
+              </td>
+              <td style="height:150px;">
+                <table style="width:100%; border:none; font-size:9.5pt;">
+                  <tr><td style="border:none; width:32%; padding:1px 0;">Tiba</td><td style="border:none; width:4%; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${escapeHtml(doc.tempatTujuan)}</td></tr>
+                  <tr><td style="border:none; padding:1px 0;">Pada Tanggal</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${formatTanggalIndo(doc.tanggalKembali)}</td></tr>
+                  <tr><td style="border:none; padding:1px 0;">Kepala</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">..................</td></tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="height:175px;">
+                <table style="width:100%; border:none; font-size:9.5pt;">
+                  <tr><td style="border:none; width:10%; padding:1px 0;">IV.</td><td style="border:none; width:30%; padding:1px 0;">Tiba</td><td style="border:none; width:4%; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${escapeHtml(doc.dikeluarkanDi || s.kotaSurat)}</td></tr>
+                  <tr><td style="border:none; padding:1px 0;"></td><td style="border:none; padding:1px 0;">Pada Tanggal</td><td style="border:none; padding:1px 0;">:</td><td style="border:none; padding:1px 0;">${formatTanggalIndo(doc.tanggalKembali)}</td></tr>
+                  <tr><td style="border:none; padding:1px 0;"></td><td colspan="3" style="border:none; padding:4px 0 0 0;">Penanggungjawab Anggaran</td></tr>
+                </table>
+                <div style="height:56px;"></div>
+                <div style="padding-left:18px;">
+                  <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(s.namaKepsek)}</div>
+                  <div>NIP. ${escapeHtml(s.nipKepsek)}</div>
+                </div>
+              </td>
+              <td style="height:175px; vertical-align:top; padding-top:8px;">
+                Telah diperiksa, dengan keterangan bahwa perjalanan tersebut di atas dilakukan atas perintahnya dan semata-mata untuk kepentingan jabatan dalam waktu yang sesingkat-singkatnya
+              </td>
+            </tr>
+            <tr><td colspan="2" style="height:40px;">V. &nbsp; Catatan Lain-lain</td></tr>
+            <tr>
+              <td colspan="2" style="padding:8px;">
+                <div><strong>VI. &nbsp; PERHATIAN:</strong></div>
+                <div style="margin-top:4px;">Pengguna Anggaran/Kuasa Pengguna Anggaran yang menerbitkan SPD, pejabat/pegawai/pihak lain yang melakukan perjalanan dinas, para pejabat yang mengesahkan tanggal berangkat/tiba, serta bendahara pengeluaran bertanggung jawab berdasarkan peraturan-peraturan Keuangan Daerah apabila negara menderita rugi akibat kesalahan, kelalaian, dan kealpaannya.</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      const page3 = `
+        <div class="a4-sheet">
+          ${renderKopSuratHtml()}
+          <div style="text-align:center; margin:12px 0 18px 0;">
+            <div style="font-weight:bold; text-decoration:underline; font-size:12pt;">SURAT PERINTAH TUGAS</div>
+            <div style="font-size:10.5pt;">NOMOR : ${escapeHtml(doc.nomorSpt || "-")}</div>
+          </div>
+          <table style="width:100%; border:none; font-size:10.5pt; margin-bottom:14px;">
+            <tr><td style="width:16%; border:none; font-weight:bold;">Dasar</td><td style="width:3%; border:none;">:</td><td style="width:81%; border:none;">${escapeHtml(doc.dasarSurat || "-")}</td></tr>
+          </table>
+          <div style="text-align:center; font-weight:bold; margin:14px 0;">MEMERINTAHKAN</div>
+          <table style="width:100%; border:none; font-size:10.5pt; margin-bottom:16px;">
+            <tr>
+              <td style="width:16%; border:none; font-weight:bold; vertical-align:top;">Kepada</td>
+              <td style="width:3%; border:none; vertical-align:top;">:</td>
+              <td style="width:81%; border:none; padding:0;">
+                <table style="width:100%; border:none; font-size:10.5pt;">
+                  <tr><td style="width:24%; border:none; font-weight:bold;">Nama</td><td style="width:4%; border:none;">:</td><td style="border:none;">${escapeHtml(doc.namaPelaksana)}</td></tr>
+                  <tr><td style="border:none; font-weight:bold;">Pangkat/Gol.</td><td style="border:none;">:</td><td style="border:none;">${escapeHtml(doc.pangkatGolongan || "-")}</td></tr>
+                  <tr><td style="border:none; font-weight:bold;">NIP</td><td style="border:none;">:</td><td style="border:none;">${escapeHtml(doc.nipPelaksana || "-")}</td></tr>
+                  <tr><td style="border:none; font-weight:bold; vertical-align:top;">Jabatan</td><td style="border:none; vertical-align:top;">:</td><td style="border:none;">${escapeHtml(doc.jabatanPelaksana)}</td></tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+          <table style="width:100%; border:none; font-size:10.5pt; margin-bottom:18px;">
+            <tr>
+              <td style="width:16%; border:none; font-weight:bold; vertical-align:top;">Untuk</td>
+              <td style="width:3%; border:none; vertical-align:top;">:</td>
+              <td style="width:81%; border:none; padding:0;">
+                <div style="margin-bottom:8px;">${escapeHtml(doc.maksudPerjalanan)}</div>
+                <table style="width:100%; border:none; font-size:10.5pt;">
+                  <tr>
+                    <td style="width:24%; border:none;">Hari</td><td style="width:4%; border:none;">:</td>
+                    <td style="width:26%; border:none; padding:2px 0;">${escapeHtml(hariBerangkat)}</td>
+                    <td style="width:8%; border:none; text-align:center; font-weight:bold; padding:2px 0;">s/d</td>
+                    <td style="border:none; padding:2px 0;">${escapeHtml(hariKembali)}</td>
+                  </tr>
+                  <tr>
+                    <td style="border:none;">Waktu</td><td style="border:none;">:</td>
+                    <td style="border:none; font-weight:bold; padding:2px 0;">${escapeHtml(doc.waktuMulai || "08:00")}</td>
+                    <td style="border:none; text-align:center; padding:2px 0;">-</td>
+                    <td style="border:none; font-weight:bold; padding:2px 0;">${escapeHtml(doc.waktuSelesai || "Selesai")}</td>
+                  </tr>
+                  <tr>
+                    <td style="border:none;">Tanggal</td><td style="border:none;">:</td>
+                    <td style="border:none; padding:2px 0;">${formatTanggalIndo(doc.tanggalBerangkat)}</td>
+                    <td style="border:none; text-align:center; padding:2px 0;">-</td>
+                    <td style="border:none; padding:2px 0;">${formatTanggalIndo(doc.tanggalKembali)}</td>
+                  </tr>
+                  <tr>
+                    <td style="border:none;">Tempat</td><td style="border:none;">:</td>
+                    <td colspan="3" style="border:none; padding:2px 0;">${escapeHtml(doc.tempatTujuan)}</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+          <p style="margin:18px 0 28px 0;">Demikian surat tugas ini kami buat untuk dilaksanakan dengan penuh rasa tanggung jawab dan atas perhatiannya kami sampaikan terima kasih</p>
+          <div style="display:flex; justify-content:flex-end;">
+            <table style="width:48%; border:none; font-size:10.5pt;">
+              <tr><td style="border:none; width:38%;">Dikeluarkan di</td><td style="border:none; width:5%;">:</td><td style="border:none;">${escapeHtml(doc.dikeluarkanDi || s.kotaSurat)}</td></tr>
+              <tr><td style="border:none;">pada tanggal</td><td style="border:none;">:</td><td style="border:none;">${formatTanggalIndo(doc.tanggalSurat)}</td></tr>
+              <tr><td colspan="3" style="border:none; text-align:center; padding-top:12px; font-weight:bold;">KEPALA SEKOLAH</td></tr>
+              <tr><td colspan="3" style="border:none; height:64px;"></td></tr>
+              <tr><td colspan="3" style="border:none; text-align:center;"><div style="font-weight:bold; text-decoration:underline;">${escapeHtml(s.namaKepsek)}</div><div>${escapeHtml(pangkatKepsek)}</div><div>NIP. ${escapeHtml(s.nipKepsek)}</div></td></tr>
+            </table>
+          </div>
+        </div>
+      `;
+
+      return page1 + page2 + page3;
+    }
+
+    function openPrintWindowWithFallback(htmlContent) {
+      try {
+        const win = window.open("", "_blank");
+        if (win && win.document) {
+          win.document.open();
+          win.document.write(htmlContent);
+          win.document.close();
+          return;
+        }
+      } catch (err) {}
+      window.print();
+    }
+
+    function printThreePageA4() {
+      const doc = appState.submissions.find(d => d.id === appState.selectedPreviewId && d.status === "APPROVED");
+      if (!doc) {
+        showToast("Pilih dokumen disetujui terlebih dahulu.", "error");
+        return;
+      }
+      const printFullHtml = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8" /><title>SPPD &amp; SPT - ${escapeHtml(doc.namaPelaksana)}</title>
+        <style>
+          @page { size: A4 portrait; margin: 0; }
+          * { box-sizing: border-box; }
+          body { margin: 0; padding: 0; background: #fff; color: #000; font-family: 'Times New Roman', Times, serif; }
+          .a4-sheet { width: 210mm; min-height: 297mm; padding: 12mm 15mm; margin: 0 auto; page-break-after: always; break-after: page; }
+          .a4-sheet:last-child { page-break-after: auto; break-after: auto; }
+          table { width: 100%; border-collapse: collapse; color: #000; }
+          .surat-border td, .surat-border th { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+          .kop-divider { border-top: 3px solid #000; border-bottom: 1px solid #000; height: 2px; margin: 6px 0 10px 0; }
+        </style>
+      </head><body>
+        ${renderThreePageA4Html(doc)}
+        <script>window.onload=function(){setTimeout(function(){window.print();},250);}<\/script>
+      </body></html>`;
+      openPrintWindowWithFallback(printFullHtml);
     }
 
     // =========================================================================
